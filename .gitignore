@@ -8,10 +8,9 @@ _*.py
 __pycache__/
 *.pyc
 
-# Dev tools
-.freebuff/
-serve-site.js
-node_modules/
+# Editor folders
+.vscode/
+.idea/
 
 # Logs
 *.log
