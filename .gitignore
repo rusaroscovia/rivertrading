@@ -3,13 +3,17 @@
 Thumbs.db
 desktop.ini
 
-# Editor folders
-.vscode/
-.idea/
+# Python dev scripts (not part of the website)
+_*.py
+__pycache__/
+*.pyc
+
+# Dev tools
+.freebuff/
+serve-site.js
+node_modules/
 
 # Logs
 *.log
-
-# Temp files
 *.tmp
 *.bak

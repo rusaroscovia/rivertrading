@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -72,8 +72,12 @@
       width:100%; padding:12px 14px;
       border:2px solid #e5e7eb; border-radius:8px;
       font-family:'Inter',sans-serif; font-size:0.95rem; color:#333;
-      transition:all 0.3s ease; background:#fafafa;
+      transition:all 0.3s ease; background:#fff;
     }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color:#555; opacity:1; }
+    .form-group select:invalid { color:#555; }
+    .form-group select option { color:#333; }
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus { border-color:#173F8A; background:#fff; outline:none; box-shadow:0 0 0 3px rgba(0,78,59,0.1); }
@@ -122,7 +126,7 @@
   <nav id="navbar" role="navigation" aria-label="Main navigation">
     <a href="../index.html" class="nav-logo" aria-label="River Trading Ltd Home">
       <img src="../images/logo-icon.png" alt="River Trading Ltd logo" onerror="this.style.display='none'" />
-      <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Rwanda Ltd</span></div>
+      <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Ltd</span></div>
     </a>
     <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -158,7 +162,7 @@
 
           </ul>
     </li>
-      <li class="has-dropdown"><a href="brands.html">Brands <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="brand-river.html">River</a></li><li><a href="brand-mirah.html">Mirah</a></li><li><a href="brand-diamondmix.html">Diamond Mix</a></li><li><a href="brand-magpow.html">MAGPOW</a></li></ul></li>
+      <li class="has-dropdown"><a href="brands.html">Brands <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="brand-river.html">RIVER&#174;</a></li><li><a href="brand-mirah.html">Mirah</a></li><li><a href="brands.html#meakida">Meakida</a></li><li><a href="brands.html#diamond-mix">Diamond Mix</a></li><li><a href="brands.html#magpow">MAGPOW</a></li></ul></li>
       <li><a href="events.html">Events</a></li>
       <li class="has-dropdown"><a href="branches.html">Branches <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="branches.html#nyarugenge">Nyarugenge Branch</a></li><li><a href="branches.html#muhima">Muhima Branch</a></li></ul></li>
       <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
@@ -284,9 +288,6 @@
             </button>
           </div>
         </form>
-        <p class="form-email-alternative">
-          Prefer email? <a href="mailto:info@rivertradingltd.com">Write to us directly</a>.
-        </p>
       </div>
 
     </div>
@@ -304,7 +305,7 @@
     <div class="footer-brand">
       <div class="nav-logo">
         <img src="../images/logo-icon.png" alt="River Trading Ltd" onerror="this.style.display='none'" />
-        <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Rwanda Ltd</span></div>
+        <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Ltd</span></div>
       </div>
       <p>Reliable industrial and general trading partner across Rwanda and East Africa.</p>
       <div class="social-links">

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -26,6 +26,225 @@
       font-family: 'Barlow', sans-serif;
     }
 
+    /* ══════════════════════════════════════════════════════════
+       SAFELINE-STYLE HERO — text left, rotating images right
+       ══════════════════════════════════════════════════════════ */
+    #hero {
+      height: auto;
+      min-height: 100vh;
+      overflow: visible;
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      background: #071203;        /* deep dark background like Safeline */
+    }
+
+    /* LEFT column */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 56px 80px 48px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #FFD700;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Barlow', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.08;
+      margin-bottom: 24px;
+      text-shadow: none;
+    }
+
+    .hero-title-accent {
+      color: #FFD700;
+      font-style: italic;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.8;
+      max-width: 440px;
+      margin-bottom: 36px;
+    }
+
+    /* CTA buttons */
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+
+    .hero-btn-primary {
+      display: inline-block;
+      padding: 14px 32px;
+      background: #CC0000;
+      color: #fff;
+      border-radius: 5px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .hero-btn-primary:hover { background: #a00000; transform: translateY(-2px); }
+
+    .hero-btn-secondary {
+      display: inline-block;
+      padding: 14px 32px;
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 5px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+    .hero-btn-secondary:hover { border-color: #FFD700; color: #FFD700; }
+
+    /* Stat row */
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero-stat { display: flex; flex-direction: column; gap: 4px; }
+
+    .hero-stat-num {
+      font-family: 'Barlow', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #FFD700;
+      line-height: 1;
+    }
+
+    .hero-stat-lbl {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* RIGHT column — rotating images */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-img-track {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Fallback backgrounds shown when no photo is uploaded yet */
+    .hero-img-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.9s ease-in-out;
+      /* Bright, clean fallback — replace with real photo */
+      background: linear-gradient(145deg, #004e3b 0%, #008138 50%, #FFD700 100%);
+    }
+
+    .hero-img-slide:nth-child(1) { background: linear-gradient(145deg, #004e3b 0%, #016630 50%, #CC0000 100%); }
+    .hero-img-slide:nth-child(2) { background: linear-gradient(145deg, #CC0000 0%, #a00000 50%, #FFD700 100%); }
+    .hero-img-slide:nth-child(3) { background: linear-gradient(145deg, #004e3b 0%, #0077B6 50%, #004e3b 100%); }
+    .hero-img-slide:nth-child(4) { background: linear-gradient(145deg, #111 0%, #004e3b 40%, #CC0000 100%); }
+
+    .hero-img-slide.active { opacity: 1; }
+
+    .hero-img-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Overlay gradient on image side — subtle left edge blend only */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #071203 0%, rgba(7,18,3,0.3) 12%, transparent 25%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Dot indicators */
+    .hero-img-dots {
+      position: absolute;
+      bottom: 28px;
+      right: 28px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .hero-dot.active {
+      background: #FFD700;
+      transform: scale(1.3);
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .hero-split {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 50vw;
+      }
+      .hero-left {
+        padding: 110px 24px 48px;
+        order: 1;
+      }
+      .hero-right {
+        order: 2;
+        min-height: 50vw;
+        position: relative;
+      }
+      .hero-right::before {
+        background: linear-gradient(to bottom, #071203 0%, transparent 30%);
+      }
+      .hero-desc { max-width: 100%; }
+      .hero-stats { gap: 20px; }
+    }
 
     .reveal {
       opacity: 0;
@@ -51,15 +270,7 @@
     }
 
 
-    .slide-1 {
-      background: linear-gradient(160deg, #173F8A 0%, #2954A0 50%, #204D91 100%);
-    }
-    .slide-2 {
-      background: linear-gradient(160deg, #A91119 0%, #D71920 50%, #D32F2F 100%);
-    }
-    .slide-3 {
-      background: linear-gradient(160deg, #071703 0%, #173F8A 40%, #A91119 100%);
-    }
+    /* old slide class overrides removed — handled above */
 
 
     .slide-visual {
@@ -74,40 +285,9 @@
     .slide-visual img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
-    }
-
-
-    #photo-strip {
-      background: #10285D;
-      padding: 18px 0;
-      border-top: 3px solid #F5E900;
-      border-bottom: 3px solid #F5E900;
-    }
-    .strip-viewport {
-      overflow: hidden;
-      width: 100%;
-    }
-    .strip-track {
-      display: flex;
-      gap: 16px;
-      will-change: transform;
-    }
-    .strip-cell {
-      flex: 0 0 220px;
-      width: 220px;
-      height: 140px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #14312a;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-    }
-    .strip-cell img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      filter: brightness(.86);
     }
 
 
@@ -159,6 +339,16 @@
     .pc-green  { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
     .pc-purple { background: linear-gradient(135deg, #F3E5F5, #E1BEE7); }
     .pc-orange { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); }
+    .product-card-img.has-product-photo { overflow:hidden; padding:0; }
+    .product-card-img.has-product-photo img { width:100%; height:100%; display:block; object-fit:cover; transform:scale(1.7); }
+    .product-card-img.product-photo-tools img { object-position:76% center; }
+    .product-card-img.product-photo-electrical img { object-position:25% center; }
+    .product-card-img.product-photo-cleaning img { object-position:50% center; }
+    .product-card-img.product-photo-safety img { object-position:66% center; }
+    .product-card-img.product-photo-pending { background:#fff; }
+    #branches-preview .products-grid { gap:44px; max-width:1100px; }
+    .branch-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; height:100%; padding:12px; }
+    .branch-gallery-slot { display:flex; align-items:center; justify-content:center; padding:6px; border:2px dashed #cbd5e1; border-radius:8px; background:rgba(255,255,255,.72); color:#173F8A; font-family:'Barlow',sans-serif; font-size:.62rem; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:.4px; }
   </style>
   <script type="application/ld+json">
     {
@@ -207,7 +397,7 @@
   <nav id="navbar" role="navigation" aria-label="Main navigation">
     <a href="index.html" class="nav-logo" aria-label="River Trading Ltd Home">
       <img src="images/logo-icon.png" alt="River Trading Ltd logo" onerror="this.style.display='none'" />
-      <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Rwanda Ltd</span></div>
+      <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Ltd</span></div>
     </a>
     <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -243,7 +433,7 @@
             <li><a href="pages/party-supplies.html">Party Supplies</a></li>
           </ul>
     </li>
-      <li class="has-dropdown"><a href="pages/brands.html">Brands <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="pages/brand-river.html">River</a></li><li><a href="pages/brand-mirah.html">Mirah</a></li><li><a href="pages/brand-diamondmix.html">Diamond Mix</a></li><li><a href="pages/brand-magpow.html">MAGPOW</a></li></ul></li>
+      <li class="has-dropdown"><a href="pages/brands.html">Brands <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="pages/brand-river.html">RIVER&#174;</a></li><li><a href="pages/brand-mirah.html">Mirah</a></li><li><a href="pages/brands.html#meakida">Meakida</a></li><li><a href="pages/brands.html#diamond-mix">Diamond Mix</a></li><li><a href="pages/brands.html#magpow">MAGPOW</a></li></ul></li>
       <li><a href="pages/events.html">Events</a></li>
       <li class="has-dropdown"><a href="pages/branches.html">Branches <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="pages/branches.html#nyarugenge">Nyarugenge Branch</a></li><li><a href="pages/branches.html#muhima">Muhima Branch</a></li></ul></li>
       <li><a href="pages/contact.html" class="nav-cta">Contact Us</a></li>
@@ -257,75 +447,93 @@
 
   <section id="hero" aria-label="Hero banner">
 
-    <div class="slider" role="region" aria-label="Image slideshow">
+    <!-- ── Safeline-style: text left, rotating images right ── -->
+    <div class="hero-split">
 
+      <!-- LEFT: Text content -->
+      <div class="hero-left">
+        <p class="hero-eyebrow">Welcome to River Trading Ltd</p>
+        <h1 id="main-content" class="hero-title" tabindex="-1">
+          Quality Products.<br />
+          <span class="hero-title-accent">Trusted Across</span><br />
+          Rwanda.
+        </h1>
+        <p class="hero-desc">
+          Rwanda's trusted supplier of premium tools, lubricants, cleaning products, and hardware.
+          Serving homes, businesses, and industries with quality products since 2020.
+        </p>
+        <div class="hero-actions">
+          <a href="pages/products.html" class="hero-btn-primary">Browse Products</a>
+          <a href="pages/contact.html" class="hero-btn-secondary">Contact Us</a>
+        </div>
 
-      <div class="slide slide-1 active" aria-hidden="false">
-        <div class="slide-visual">
-
-
-          <img src="images/welcomeimages-optimized/AMAVUTA-YIMASHINI-B.jpg"
-               alt="RIVER® machine lubricants"
-               onerror="this.style.display='none'" />
+        <!-- Stat row (like Safeline's counters) -->
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-target="10" data-suffix="+">0+</span>
+            <span class="hero-stat-lbl">Years Experience</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-target="20" data-suffix="+">0+</span>
+            <span class="hero-stat-lbl">Product Lines</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-target="500" data-suffix="+">0+</span>
+            <span class="hero-stat-lbl">Happy Clients</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" data-target="5" data-suffix="">0</span>
+            <span class="hero-stat-lbl">Own Brands</span>
+          </div>
         </div>
       </div>
 
+      <!-- RIGHT: Auto-rotating images -->
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-img-track" id="heroImgTrack">
 
-      <div class="slide slide-2" aria-hidden="true">
-        <div class="slide-visual">
-          <img src="images/welcomeimages-optimized/GLASS-CLEANER-kinya-B.jpg"
-               alt="RIVER® glass cleaner and cleaning products"
-               onerror="this.style.display='none'" />
+          <!-- Each slide is a full-panel image. Add your real photos below. -->
+          <!-- The JS rotates through them automatically every 4 seconds.    -->
+
+          <div class="hero-img-slide active">
+            <img src="images/slide-1.jpg" alt="River Trading Ltd — quality products"
+                 onerror="this.parentNode.style.background='linear-gradient(160deg,#004e3b,#CC0000)'" />
+          </div>
+
+          <div class="hero-img-slide">
+            <img src="images/slide-2.jpg" alt="River Trading Ltd — lubricants and tools"
+                 onerror="this.parentNode.style.background='linear-gradient(160deg,#CC0000,#FFD700)'" />
+          </div>
+
+          <div class="hero-img-slide">
+            <img src="images/slide-3.jpg" alt="River Trading Ltd — serving Rwanda"
+                 onerror="this.parentNode.style.background='linear-gradient(160deg,#071703,#004e3b)'" />
+          </div>
+
+          <div class="hero-img-slide">
+            <img src="images/slide-4.jpg" alt="River Trading Ltd — RIVER® brand products"
+                 onerror="this.parentNode.style.background='linear-gradient(160deg,#004e3b,#0077B6)'" />
+          </div>
+
+        </div>
+
+        <!-- Dot indicators -->
+        <div class="hero-img-dots" role="tablist" aria-label="Image navigation">
+          <button class="hero-dot active" data-idx="0" aria-label="Image 1" aria-selected="true"></button>
+          <button class="hero-dot" data-idx="1" aria-label="Image 2" aria-selected="false"></button>
+          <button class="hero-dot" data-idx="2" aria-label="Image 3" aria-selected="false"></button>
+          <button class="hero-dot" data-idx="3" aria-label="Image 4" aria-selected="false"></button>
         </div>
       </div>
 
+    </div><!-- /hero-split -->
 
-      <div class="slide slide-3" aria-hidden="true">
-        <div class="slide-visual">
-          <img src="images/welcomeimages-optimized/TOWER-PINCER-b.jpg"
-               alt="River Trading Ltd professional hand tools"
-               onerror="this.style.display='none'" />
-        </div>
-      </div>
-
-
-      <button class="slider-arrow prev" aria-label="Previous slide">&#8592;</button>
-      <button class="slider-arrow next" aria-label="Next slide">&#8594;</button>
-
-
-      <div class="slider-dots" role="tablist" aria-label="Slide navigation">
-        <button class="dot active" role="tab" aria-selected="true"  aria-label="Slide 1"></button>
-        <button class="dot"        role="tab" aria-selected="false" aria-label="Slide 2"></button>
-        <button class="dot"        role="tab" aria-selected="false" aria-label="Slide 3"></button>
-      </div>
-
-    </div>
-
-
-    <div class="hero-content">
-      <p class="hero-tagline">Welcome to</p>
-      <h1 id="main-content" class="hero-title" tabindex="-1">
-        <span>RIVER</span> TRADING LTD
-      </h1>
-      <p class="hero-subtitle">— Quality and Good Service —</p>
-      <p class="hero-desc">
-        Rwanda's trusted supplier of premium tools, lubricants, cleaning products, and hardware.
-        Serving homes, businesses, and industries with quality products since 2020.
-      </p>
-    </div>  </section>
-
-
-
-
-
-
-
-
-  <section id="photo-strip" aria-label="Our products in pictures">
-    <div class="strip-viewport">
-      <div class="strip-track" aria-hidden="true"></div>
-    </div>
   </section>
+
+
+
+
+
 
 
 
@@ -411,7 +619,9 @@
     <div class="products-grid">
 
       <a class="product-card reveal" href="pages/products.html?stock-category=tools#inventoryCatalog">
-        <div class="product-card-img pc-blue">🔧</div>
+        <div class="product-card-img pc-blue has-product-photo product-photo-tools">
+          <img src="images/welcomeimages-optimized/TOWER-PINCER-PLIER-kinya-b.jpg" alt="Registered RIVER tower pincer plier" />
+        </div>
         <div class="product-card-body">
           <h4>Tools &amp; Workshop</h4>
           <p>Browse catalogue items such as trowels, pliers, glass cutters, and electric drills.</p>
@@ -419,7 +629,9 @@
       </a>
 
       <a class="product-card reveal" href="pages/products.html?stock-category=electrical#inventoryCatalog">
-        <div class="product-card-img pc-red">💡</div>
+        <div class="product-card-img pc-red has-product-photo product-photo-electrical">
+          <img src="images/welcomeimages-optimized/EXTENSION-PLUG-b.jpg" alt="Registered extension plug" />
+        </div>
         <div class="product-card-body">
           <h4>Electrical &amp; Lighting</h4>
           <p>Find listed electrical supplies, including wall sockets, cables, and lighting products.</p>
@@ -427,7 +639,7 @@
       </a>
 
       <a class="product-card reveal" href="pages/products.html?stock-category=plumbing#inventoryCatalog">
-        <div class="product-card-img pc-yellow">🚿</div>
+        <div class="product-card-img pc-yellow product-photo-pending"></div>
         <div class="product-card-body">
           <h4>Plumbing &amp; Water</h4>
           <p>Browse plastic pipe fittings, PE pipes, and PVC water hoses from the catalogue.</p>
@@ -435,7 +647,9 @@
       </a>
 
       <a class="product-card reveal" href="pages/products.html?stock-category=cleaning#inventoryCatalog">
-        <div class="product-card-img pc-green">🧽</div>
+        <div class="product-card-img pc-green has-product-photo product-photo-cleaning">
+          <img src="images/welcomeimages-optimized/GLASS-CLEANER-kinya-B.jpg" alt="Registered RIVER glass cleaner" />
+        </div>
         <div class="product-card-body">
           <h4>Cleaning &amp; Janitorial</h4>
           <p>See listed essentials such as toilet tissue, paper towels, and toilet brushes.</p>
@@ -443,7 +657,9 @@
       </a>
 
       <a class="product-card reveal" href="pages/products.html?stock-category=safety#inventoryCatalog">
-        <div class="product-card-img pc-orange">🦺</div>
+        <div class="product-card-img pc-orange has-product-photo product-photo-safety">
+          <img src="images/welcomeimages-optimized/SAFETY-HELMET-b.jpg" alt="Registered safety helmet" />
+        </div>
         <div class="product-card-body">
           <h4>Safety &amp; Workwear</h4>
           <p>Explore listed raincoats, safety helmets, reflective jackets, and protective equipment.</p>
@@ -451,7 +667,7 @@
       </a>
 
       <a class="product-card reveal" href="pages/products.html?stock-category=agriculture#inventoryCatalog">
-        <div class="product-card-img pc-purple">🌱</div>
+        <div class="product-card-img pc-purple product-photo-pending"></div>
         <div class="product-card-body">
           <h4>Agriculture &amp; Garden</h4>
           <p>Browse catalogue products including sprayers, wheelbarrows, and watering equipment.</p>
@@ -486,7 +702,13 @@
     <div class="products-grid">
 
       <div class="product-card reveal">
-        <div class="product-card-img pc-green"><span class="branch-photo-ph"><img src="images/location-pin.png" alt="" aria-hidden="true" /><small>Branch photo coming soon</small></span></div>
+        <div class="product-card-img pc-green">
+          <div class="branch-gallery" aria-label="Muhima branch photo spaces">
+            <div class="branch-gallery-slot">Branch photo 1</div>
+            <div class="branch-gallery-slot">Branch photo 2</div>
+            <div class="branch-gallery-slot">Branch photo 3</div>
+          </div>
+        </div>
         <div class="product-card-body">
           <h4>Muhima Branch</h4>
           <p>Walk-in retail and bulk orders for homes, shops and businesses around Muhima.</p>
@@ -494,7 +716,13 @@
       </div>
 
       <div class="product-card reveal">
-        <div class="product-card-img pc-blue"><span class="branch-photo-ph"><img src="images/location-pin.png" alt="" aria-hidden="true" /><small>Branch photo coming soon</small></span></div>
+        <div class="product-card-img pc-blue">
+          <div class="branch-gallery" aria-label="Nyarugenge branch photo spaces">
+            <div class="branch-gallery-slot">Branch photo 1</div>
+            <div class="branch-gallery-slot">Branch photo 2</div>
+            <div class="branch-gallery-slot">Branch photo 3</div>
+          </div>
+        </div>
         <div class="product-card-body">
           <h4>Nyarugenge Branch</h4>
           <p>Full product range, bulk orders, walk-in retail and pickup in Nyarugenge.</p>
@@ -520,7 +748,7 @@
     <div class="footer-brand">
       <div class="nav-logo">
         <img src="images/logo-icon.png" alt="River Trading Ltd" onerror="this.style.display='none'" />
-        <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Rwanda Ltd</span></div>
+        <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Ltd</span></div>
       </div>
       <p>Reliable industrial and general trading partner across Rwanda and East Africa.</p>
       <div class="social-links">
@@ -560,8 +788,60 @@
 
   <button id="scrollTop" aria-label="Scroll to top of page">&#8679;</button>
 
+  <!-- Hero image rotation script -->
+  <script>
+  (function() {
+    var slides = document.querySelectorAll('.hero-img-slide');
+    var dots   = document.querySelectorAll('.hero-dot');
+    if (!slides.length) return;
 
-  <script src="js/landing-photos.js?v=2"></script>
+    var current = 0;
+
+    function goTo(n) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      dots[current].setAttribute('aria-selected', 'false');
+      current = (n + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+      dots[current].setAttribute('aria-selected', 'true');
+    }
+
+    // Auto-rotate every 4 seconds
+    var timer = setInterval(function() { goTo(current + 1); }, 4000);
+
+    // Dot click
+    dots.forEach(function(dot, i) {
+      dot.addEventListener('click', function() {
+        clearInterval(timer);
+        goTo(i);
+        timer = setInterval(function() { goTo(current + 1); }, 4000);
+      });
+    });
+
+    // Counter animation for hero stats
+    var statNums = document.querySelectorAll('.hero-stat-num[data-target]');
+    var observed = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var target = parseInt(el.dataset.target);
+        var suffix = el.dataset.suffix || '';
+        var count  = 0;
+        var step   = Math.ceil(target / 50);
+        var t = setInterval(function() {
+          count = Math.min(count + step, target);
+          el.textContent = count + suffix;
+          if (count >= target) clearInterval(t);
+        }, 30);
+        observed.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    statNums.forEach(function(el) { observed.observe(el); });
+  })();
+  </script>
+
+  <script src="js/landing-photos.js?v=4"></script>
   <script src="js/main.js?v=6"></script>
 
 </body>

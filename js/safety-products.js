@@ -75,8 +75,14 @@
         <div class="prod-img"><span>Product image</span></div>
         <div class="prod-body">
           <h3 class="prod-name">${escapeHtml(product.name)}</h3>
-          <p class="prod-size"><span class="prod-spec-icon" aria-hidden="true">&#128230;</span> ${escapeHtml(displayValue(product.description))}</p>
-          <p class="prod-meta">Pieces per carton: ${escapeHtml(displayValue(product.pcsPerCarton))}</p>
+          ${catalog.agricultureCardFormat
+            ? `<p class="prod-spec-preview">
+                <span class="prod-spec-icon" aria-hidden="true">&#128230;</span>
+                <span>${escapeHtml(displayValue(product.description))}</span>
+              </p>
+              <p class="prod-meta">Pieces per carton: ${escapeHtml(displayValue(product.pcsPerCarton))}</p>`
+            : `<p class="prod-size"><span class="prod-spec-icon" aria-hidden="true">&#128230;</span> ${escapeHtml(displayValue(product.description))}</p>
+              <p class="prod-meta">Pieces per carton: ${escapeHtml(displayValue(product.pcsPerCarton))}</p>`}
           <div class="prod-footer">
             <button class="btn-view" type="button" data-product-id="${escapeHtml(product.id)}" aria-label="View ${escapeHtml(product.name)} details">
               View More <span aria-hidden="true">&#8594;</span>

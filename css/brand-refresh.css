@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --yellow: #f5e900;
   --red: #d71920;
   --dark-green: #173f8a;
@@ -49,7 +49,7 @@ body {
 }
 
 .nav-logo-text .river { color: var(--brand-red); }
-.nav-logo-text .trading { color: var(--brand-blue); }
+.nav-logo-text .trading { color: var(--brand-blue); letter-spacing: 2px; font-weight: 800; }
 
 .nav-menu a {
   color: #485363;
@@ -92,7 +92,7 @@ body {
 }
 
 #hero .slide::after {
-  background: linear-gradient(90deg, rgba(9,24,43,.72), rgba(11,28,49,.38) 58%, rgba(11,28,49,.2));
+  background: linear-gradient(90deg, rgba(9,24,43,.34), rgba(11,28,49,.2) 58%, rgba(11,28,49,.16));
 }
 
 .hero-content {
@@ -152,15 +152,30 @@ body {
   color: var(--brand-blue-deep);
 }
 
-#photo-strip {
-  background: var(--brand-blue-deep);
-  border-color: var(--brand-yellow);
-}
-
 #about-snapshot,
 #products-preview,
 #branches-preview {
   background-color: #fff;
+}
+
+main,
+.section,
+.products-section,
+.brands-main,
+.contact-section,
+.who-section,
+.mv-section,
+.services-section,
+.delivery-section,
+.blog-page,
+.partners-section {
+  background: #fff;
+}
+
+.section-bg,
+.mv-section,
+.services-section {
+  background: var(--gray-light);
 }
 
 #about-snapshot,
@@ -309,7 +324,7 @@ h4 {
 .why-card h4 { color: var(--brand-yellow); }
 
 footer {
-  background: #0c1e34;
+  background: #111827;
 }
 
 .footer-main {

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -12,18 +12,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
 
-  <style>
+    <style>
     body { font-family:'Inter',sans-serif; }
-    h1,h2,h3,h4,h5,h6,.section-title,.nav-logo-text,.btn,.nav-menu a { font-family:'Barlow',sans-serif; }
+    h1,h2,h3,h4,h5,h6,.nav-logo-text,.btn,.nav-menu a { font-family:'Barlow',sans-serif; }
 
-
-    .page-hero {
-      height:300px;
-      background:linear-gradient(135deg,#173F8A 0%,#204D91 35%,#D71920 75%,#F5E900 100%);
-      display:flex; align-items:center; justify-content:center;
-      flex-direction:column; text-align:center; padding:20px; padding-top:80px;
-      position:relative; overflow:hidden;
-    }
+    /* Page hero */
+    .page-hero { height:260px; background:linear-gradient(135deg,#173F8A 0%,#204D91 35%,#D71920 75%,#F5E900 100%); display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:20px; padding-top:80px; position:relative; overflow:hidden; }
     .page-hero::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.38); }
     .page-hero-content { position:relative; z-index:2; }
     .page-hero h1 { font-size:clamp(2rem,5vw,3rem); font-weight:900; color:#fff; margin-bottom:10px; }
@@ -31,294 +25,221 @@
     .breadcrumb { display:flex; gap:8px; align-items:center; justify-content:center; color:rgba(255,255,255,0.75); font-size:0.9rem; }
     .breadcrumb a { color:#F5E900; }
 
-
+    /* ── Sticky toolbar ─────────────────────────────────── */
     .products-toolbar {
-      position:sticky; top:80px; z-index:99;
-      background:#fff; border-bottom:2px solid #e5e7eb;
-      padding:16px 40px;
-      display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+      position:sticky; top:72px; z-index:99;
+      background:#fff; border-bottom:1px solid #e5e7eb;
+      padding:10px 32px 10px;
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
     }
-    .products-toolbar { display:none !important; }
-    .search-wrap {
-      position:relative; flex:1; min-width:220px; max-width:400px;
-    }
+
+    /* Search */
+    .search-wrap { position:relative; flex:0 0 260px; }
     .search-wrap input {
-      width:100%; padding:11px 40px 11px 44px;
-      border:2px solid #e5e7eb; border-radius:8px;
-      font-family:'Inter',sans-serif; font-size:0.95rem; color:#333;
-      transition:all 0.3s ease; background:#fafafa;
+      width:100%; padding:9px 36px 9px 38px;
+      border:1.5px solid #e0e4e9; border-radius:50px;
+      font-family:'Inter',sans-serif; font-size:0.88rem; color:#333;
+      background:#f7f8fa; transition:border-color .2s;
     }
-    .search-wrap input:focus { border-color:#173F8A; background:#fff; outline:none; box-shadow:0 0 0 3px rgba(0,78,59,0.1); }
-    .search-icon {
-      position:absolute; left:15px; top:50%; transform:translateY(-50%);
-      width:18px; height:18px; color:#9aa0a6; pointer-events:none;
-    }
-    .search-icon svg { width:18px; height:18px; display:block; }
-    .clear-search {
-      position:absolute; right:12px; top:50%; transform:translateY(-50%);
-      color:#bbb; font-size:1.1rem; cursor:pointer; display:none; background:none; border:none; line-height:1;
-    }
+    .search-wrap input:focus { border-color:#173F8A; background:#fff; outline:none; box-shadow:0 0 0 3px rgba(23,63,138,.1); }
+    .search-icon { position:absolute; left:13px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:#9aa0a6; pointer-events:none; }
+    .search-icon svg { width:16px; height:16px; display:block; }
+    .clear-search { position:absolute; right:12px; top:50%; transform:translateY(-50%); color:#bbb; font-size:1rem; cursor:pointer; display:none; background:none; border:none; line-height:1; padding:0; }
     .clear-search.visible { display:block; }
 
-
-    .filter-chip {
-      display:inline-flex; align-items:center; gap:8px;
-      padding:7px 8px 7px 14px; border-radius:20px;
-      background:#EFF4FB; border:2px solid #bbf7d0; color:#173F8A;
-      font-family:'Barlow',sans-serif; font-size:0.78rem; font-weight:700;
-      text-transform:uppercase; letter-spacing:0.5px; white-space:nowrap;
+    /* Category tabs — hidden */
+    .stock-cat-tabs { display:none !important; }
+    .stock-cat-tab {
+      flex:0 0 auto; padding:6px 14px; border-radius:50px;
+      font-size:0.75rem; font-weight:700; font-family:'Barlow',sans-serif;
+      text-transform:uppercase; letter-spacing:.4px;
+      cursor:pointer; border:1.5px solid #e0e4e9; background:#f7f8fa; color:#666;
+      transition:all .2s ease; white-space:nowrap;
     }
-    .filter-chip[hidden] { display:none; }
-    .filter-chip button {
-      background:none; border:none; color:#173F8A; cursor:pointer;
-      font-size:1rem; line-height:1; padding:2px 6px;
-    }
-    .filter-chip button:hover { color:#D71920; }
+    .stock-cat-tab:hover { border-color:#173F8A; color:#173F8A; background:#EFF4FB; }
+    .stock-cat-tab.active { background:#111; border-color:#111; color:#fff; }
 
+    /* Count */
+    .stock-count { font-size:0.78rem; color:#9aa0a6; white-space:nowrap; flex-shrink:0; }
 
-    .pagination {
-      display:flex; justify-content:center; align-items:center; gap:8px;
-      margin-top:48px; flex-wrap:wrap;
+    /* ── Category heading ───────────────────────────────── */
+    .inventory-section { padding:24px 32px 0; max-width:1400px; margin:0 auto; }
+    .inventory-category-heading { margin:0 0 20px; color:#173F8A; font-size:clamp(1.1rem,2.5vw,1.5rem); font-weight:900; }
+    .inventory-category-heading[hidden] { display:none; }
+
+    /* ── Nihemart-style 5-col grid ──────────────────────── */
+    .inventory-grid {
+      display:grid;
+      grid-template-columns:repeat(5, minmax(0,1fr));
+      gap:14px;
+      padding-bottom:48px;
     }
+    @media(max-width:1200px){ .inventory-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    @media(max-width:900px) { .inventory-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media(max-width:640px) { .inventory-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
+    @media(max-width:360px) { .inventory-grid{ grid-template-columns:1fr; } }
+
+    /* ── Product card ───────────────────────────────────── */
+    .inv-card {
+      background:#fff; border-radius:12px;
+      border:1px solid #eceef0; box-shadow:0 1px 3px rgba(0,0,0,.05);
+      display:flex; flex-direction:column;
+      cursor:pointer; overflow:hidden;
+      transition:box-shadow .22s ease, transform .22s ease;
+    }
+    .inv-card:hover { box-shadow:0 6px 20px rgba(0,0,0,.11); transform:translateY(-2px); }
+
+    /* Square image — 1:1 */
+    .inv-card-img {
+      position:relative; width:100%; padding-top:100%;
+      background:#f7f8fa; overflow:hidden;
+    }
+    .inv-card-img img {
+      position:absolute; inset:0; width:100%; height:100%;
+      object-fit:contain; padding:10px;
+      transition:transform .35s ease;
+    }
+    .inv-card:hover .inv-card-img img { transform:scale(1.04); }
+    .inv-card-ph {
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      font-size:2.4rem; color:#ccc;
+    }
+
+    /* Card body */
+    .inv-card-body { padding:10px 12px 6px; flex:1; }
+    .inv-card-name {
+      font-family:'Barlow',sans-serif; font-size:0.86rem; font-weight:700;
+      color:#111; line-height:1.35; margin:0 0 4px;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+      min-height:2.4em;
+    }
+    .inv-card-spec { font-size:0.72rem; color:#8a9099; margin:0; }
+
+    /* "VIEW MORE →" button — red, compact, left-aligned */
+    .inv-card-foot { padding:4px 10px 10px; display:flex; justify-content:flex-start; }
+    .inv-view-btn {
+      display:inline-block; width:auto;
+      padding:6px 14px;
+      background:#D71920; color:#fff; border:none;
+      border-radius:6px;
+      font-family:'Barlow',sans-serif; font-size:0.68rem; font-weight:800;
+      text-transform:uppercase; letter-spacing:.6px;
+      cursor:pointer; text-align:center; white-space:nowrap;
+      transition:background .2s ease, transform .15s ease;
+    }
+    .inv-view-btn:hover { background:#a00000; transform:translateY(-1px); }
+
+    /* Empty / no results */
+    .inventory-empty { padding:40px 20px; text-align:center; color:#9aa0a6; font-size:.95rem; }
+    .inv-no-results  { display:none; text-align:center; padding:40px 20px; }
+    .inv-no-results.visible { display:block; }
+
+    /* ── Pagination ─────────────────────────────────────── */
+    .pagination { display:flex; justify-content:center; align-items:center; gap:5px; padding:28px 0 48px; flex-wrap:wrap; }
     .pagination.hidden { display:none; }
     .page-btn {
-      min-width:40px; height:40px; padding:0 12px;
-      border:2px solid #e5e7eb; background:#fff; color:#555;
+      min-width:36px; height:36px; padding:0 10px;
+      border:1.5px solid #e5e7eb; background:#fff; color:#555;
       border-radius:8px; font-family:'Barlow',sans-serif;
-      font-size:0.85rem; font-weight:700; cursor:pointer;
-      transition:all 0.25s ease;
-      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      font-size:0.82rem; font-weight:700; cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center;
+      transition:all .2s ease;
     }
     .page-btn:hover:not(:disabled):not(.active) { border-color:#173F8A; color:#173F8A; }
-    .page-btn.active { background:#173F8A; border-color:#173F8A; color:#fff; cursor:default; }
-    .page-btn:disabled { opacity:0.4; cursor:not-allowed; }
+    .page-btn.active { background:#111; border-color:#111; color:#fff; cursor:default; }
+    .page-btn:disabled { opacity:.4; cursor:not-allowed; }
+    .page-dots { color:#9aa0a6; padding:0 2px; align-self:center; }
 
-    .page-dots { color:#9aa0a6; font-weight:700; padding:0 2px; align-self:center; }
-
-
-    .product-count { font-size:0.85rem; color:#888; white-space:nowrap; margin-left:auto; }
-
-
-    .inventory-section { padding:48px 40px 24px; max-width:1240px; margin:0 auto; }
-    .inventory-section { padding-top:24px; }
-    .inventory-category-heading { margin:0 0 24px; color:#173F8A; font-size:clamp(1.35rem,3vw,1.8rem); font-weight:900; }
-    .inventory-category-heading[hidden] { display:none; }
-    .inventory-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
-    .inventory-card { display:flex; flex-direction:column; overflow:hidden; border:1px solid #f0f0f0; border-radius:10px; background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.07); transition:transform .32s ease,box-shadow .32s ease; }
-    .inventory-card:hover { transform:translateY(-5px); box-shadow:0 12px 28px rgba(0,0,0,.13); }
-    .inventory-card-image { height:170px; display:flex; align-items:center; justify-content:center; background:#f9fafb; color:#7b8580; font-size:.88rem; position:relative; }
-    .inventory-card-badge { position:absolute; top:10px; left:10px; padding:4px 10px; border-radius:4px; background:rgba(0,78,59,.88); color:#fff; font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; }
-    .inventory-card-body { display:flex; flex:1; flex-direction:column; padding:18px 20px 20px; }
-    .inventory-card-body h3 { display:-webkit-box; overflow:hidden; min-height:2.7em; margin:0 0 10px; color:#111; font-size:1.02rem; font-weight:900; line-height:1.35; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .inventory-card-spec { margin:0; color:#555; font-size:.9rem; line-height:1.5; }
-    .inventory-card-code { margin-top:6px; color:#737b76; font-size:.82rem; }
-    .inventory-card-footer { display:flex; justify-content:flex-end; margin-top:auto; padding-top:16px; }
-    .inventory-view-more { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border:0; border-radius:7px; background:#173F8A; color:#fff; font:700 .8rem 'Barlow',sans-serif; text-transform:uppercase; cursor:pointer; }
-    .inventory-view-more:hover { background:#D71920; }
-    .inventory-detail-overlay { position:fixed; inset:0; z-index:2000; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.7); opacity:0; pointer-events:none; transition:opacity .25s ease; }
+    /* ── Detail modal ───────────────────────────────────── */
+    .inventory-detail-overlay { position:fixed; inset:0; z-index:2000; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,.72); opacity:0; pointer-events:none; transition:opacity .25s ease; }
     .inventory-detail-overlay.open { opacity:1; pointer-events:auto; }
-    .inventory-detail { position:relative; width:100%; max-width:900px; max-height:90vh; overflow:auto; border-radius:14px; background:#fff; box-shadow:0 24px 60px rgba(0,0,0,.3); }
-    .inventory-detail-close { position:sticky; top:10px; float:right; margin:10px 10px -48px 0; z-index:2; width:38px; height:38px; border:0; border-radius:50%; background:rgba(0,0,0,.68); color:#fff; font-size:1.4rem; cursor:pointer; }
-    .inventory-media-list { display:flex; gap:10px; min-height:86px; overflow-x:auto; padding:12px 16px; background:#f1f2f4; }
-    .inventory-media-choice { position:relative; flex:0 0 84px; width:84px; height:64px; overflow:hidden; padding:0; border:2px solid transparent; border-radius:8px; background:linear-gradient(135deg,#173F8A,#b51e18); color:#fff; cursor:pointer; }
-    .inventory-media-choice[aria-pressed="true"] { border-color:#2954A0; }
-    .inventory-media-choice img { display:block; width:100%; height:100%; object-fit:cover; }
-    .inventory-media-placeholder { display:flex; width:100%; height:100%; align-items:center; justify-content:center; font-size:1.25rem; }
-    .inventory-media-choice-video { background:#111; font-size:.72rem; font-weight:700; }
-    .inventory-media-choice-video span { display:block; }
-    .inventory-detail-preview { display:flex; height:320px; align-items:center; justify-content:center; background:#f4f6f5; color:#68736d; }
-    .inventory-detail-preview[hidden] { display:none; }
-    .inventory-detail-preview img, .inventory-detail-preview video { width:100%; height:100%; object-fit:contain; }
-    .inventory-detail-body { padding:30px 40px 36px; }
-    .inventory-detail-category { margin:0 0 10px; color:#2954A0; font-size:.82rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
-    .inventory-detail-body h2 { margin:0 0 12px; color:#111; font-size:clamp(1.7rem,4vw,2.35rem); font-weight:900; line-height:1.2; }
-    .inventory-detail-subtitle { margin:0 0 20px; color:#555; font-size:1rem; line-height:1.6; }
-    .inventory-detail-section { margin-top:20px; }
-    .inventory-detail-section h3 { margin:0 0 10px; padding-bottom:7px; border-bottom:1px solid #d9f1e2; color:#173F8A; font-size:.9rem; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; }
-    .inventory-detail-section p, .inventory-detail-uses li { color:#626a65; font-size:1rem; line-height:1.75; }
-    .inventory-detail-section p { margin:0; }
-    .inventory-detail-uses { margin:0; padding:0; list-style:none; }
-    .inventory-detail-uses li { position:relative; margin:0 0 7px; padding-left:22px; }
-    .inventory-detail-uses li::before { position:absolute; left:0; color:#2954A0; content:'✓'; font-weight:800; }
-    .inventory-detail-news { padding:14px 18px; border-left:4px solid #2954A0; border-radius:0 7px 7px 0; background:#EFF4FB; color:#286044; }
-    .inventory-detail-news strong { display:block; margin-bottom:5px; color:#173F8A; }
-    .inventory-empty { padding:28px 16px; text-align:center; color:#666; }
+    .inventory-detail { position:relative; width:100%; max-width:960px; max-height:92vh; overflow-y:auto; border-radius:16px; background:#fff; box-shadow:0 24px 60px rgba(0,0,0,.35); display:grid; grid-template-columns:1fr 1fr; }
+    @media(max-width:680px){ .inventory-detail{ grid-template-columns:1fr; } }
 
-    .products-page { padding:48px 40px 80px; max-width:1240px; margin:0 auto; }
+    /* Close button */
+    #invDetailClose { position:absolute; top:12px; right:12px; z-index:5; width:36px; height:36px; border:0; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    #invDetailClose:hover { background:rgba(0,0,0,.85); }
 
-
-    .cat-section { margin-bottom:56px; }
-    .cat-section[data-hidden="true"] { display:none; }
-    .cat-heading {
-      display:flex; align-items:center; gap:16px; margin-bottom:28px;
-      padding-bottom:14px; border-bottom:3px solid #173F8A;
-    }
-    .cat-heading .cat-icon { font-size:1.8rem; }
-    .cat-heading h2 { font-size:1.3rem; font-weight:900; color:#173F8A; margin:0; }
-    .cat-heading .cat-count { font-size:0.78rem; font-weight:700; background:#EFF4FB;
-      color:#173F8A; padding:4px 10px; border-radius:12px; margin-left:auto; }
-
-
-    .product-grid {
-      display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
-    }
-    @media(max-width:900px) { .product-grid { grid-template-columns:repeat(2,1fr); } }
-    @media(max-width:560px)  { .product-grid { grid-template-columns:1fr; } }
-
-
-    .prod-card {
-      background:#fff; border-radius:10px;
-      box-shadow:0 2px 12px rgba(0,0,0,0.07); overflow:hidden;
-      transition:all 0.32s ease; border:1px solid #f0f0f0;
+    /* Left: image gallery panel */
+    .inv-detail-gallery {
+      background:#f4f5f7; border-radius:16px 0 0 16px; overflow:hidden;
       display:flex; flex-direction:column;
     }
-    .prod-card:hover { transform:translateY(-5px); box-shadow:0 12px 28px rgba(0,0,0,0.13); border-color:#e5e7eb; }
+    @media(max-width:680px){ .inv-detail-gallery{ border-radius:16px 16px 0 0; } }
 
-
-    .prod-img {
-      height:170px; overflow:hidden;
+    /* Main preview */
+    .inv-detail-preview {
+      flex:1; min-height:280px;
       display:flex; align-items:center; justify-content:center;
-      background:#f9fafb; position:relative;
+      background:#f4f5f7; padding:16px;
     }
-    .prod-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease; }
-    .prod-card:hover .prod-img img { transform:scale(1.06); }
-    .prod-img-placeholder { font-size:3.2rem; }
+    .inv-detail-preview img,
+    .inv-detail-preview video { max-width:100%; max-height:340px; object-fit:contain; border-radius:8px; }
+    .inv-detail-preview[hidden] { display:none; }
 
-
-    .prod-cat-badge {
-      position:absolute; top:10px; left:10px;
-      background:rgba(0,78,59,0.85); color:#fff;
-      font-size:0.65rem; font-weight:700; text-transform:uppercase;
-      letter-spacing:1px; padding:4px 10px; border-radius:4px;
+    /* Thumbnail strip — supports 10 images */
+    .inv-thumb-strip {
+      display:flex; gap:7px; overflow-x:auto; padding:10px 14px;
+      background:#ebedf0; scrollbar-width:thin;
     }
-
-
-    .prod-body { padding:14px 16px 18px; flex:1; display:flex; flex-direction:column; }
-    .prod-name {
-      font-family:'Barlow',sans-serif;
-      font-size:1.02rem;
-      font-weight:900;
-      line-height:1.35;
-      letter-spacing:0.02em;
-      color:#111;
-      margin-bottom:6px;
-      min-height:2.7em;
-      display:-webkit-box;
-      -webkit-line-clamp:2;
-      -webkit-box-orient:vertical;
-      overflow:hidden;
-    }
-    .prod-size { font-size:0.82rem; color:#555; margin-bottom:4px; font-weight:600; }
-    .prod-footer { display:flex; justify-content:flex-end; margin-top:auto; padding-top:12px; }
-    .btn-view {
-      display:inline-flex; align-items:center; gap:6px;
-      padding:8px 16px; background:#173F8A; color:#fff;
-      border:none; border-radius:6px; font-family:'Barlow',sans-serif;
-      font-size:0.78rem; font-weight:700; text-transform:uppercase;
-      letter-spacing:0.5px; cursor:pointer; transition:all 0.25s ease;
-    }
-    .btn-view:hover { background:#D71920; }
-
-
-    .no-results {
-      display:none; text-align:center; padding:60px 20px;
-      grid-column:1/-1;
-    }
-    .no-results.visible { display:block; }
-    .no-results .nr-icon { font-size:3rem; margin-bottom:12px; }
-    .no-results h3 { color:#173F8A; margin-bottom:8px; }
-    .no-results p { color:#888; font-size:0.9rem; }
-
-
-
-
-    .modal-overlay {
-      position:fixed; inset:0; z-index:2000;
-      background:rgba(0,0,0,0.7);
-      display:flex; align-items:center; justify-content:center;
-      padding:20px; opacity:0; pointer-events:none;
-      transition:opacity 0.3s ease;
-    }
-    .modal-overlay.open { opacity:1; pointer-events:all; }
-
-    .modal {
-      background:#fff; border-radius:14px;
-      max-width:720px; width:100%;
-      max-height:90vh; overflow-y:auto;
-      transform:translateY(20px) scale(0.97);
-      transition:transform 0.3s ease;
-      box-shadow:0 24px 60px rgba(0,0,0,0.3);
-      position:relative;
-    }
-    .modal-overlay.open .modal { transform:translateY(0) scale(1); }
-
-    .modal-img {
-      width:100%; height:240px; object-fit:cover;
-      border-radius:14px 14px 0 0;
+    .inv-thumb-strip::-webkit-scrollbar { height:4px; }
+    .inv-thumb-strip::-webkit-scrollbar-thumb { background:#ccc; border-radius:2px; }
+    .inv-thumb-btn {
+      flex:0 0 60px; width:60px; height:48px;
+      border:2px solid transparent; border-radius:7px;
+      overflow:hidden; padding:0; cursor:pointer;
       background:linear-gradient(135deg,#173F8A,#D71920);
       display:flex; align-items:center; justify-content:center;
-      overflow:hidden; position:relative;
     }
-    .modal-img img { width:100%; height:100%; object-fit:cover; }
-    .modal-img-placeholder { font-size:5rem; }
+    .inv-thumb-btn[aria-pressed="true"] { border-color:#173F8A; }
+    .inv-thumb-btn img { width:100%; height:100%; object-fit:cover; }
+    .inv-thumb-ph { font-size:1.1rem; display:flex; align-items:center; justify-content:center; width:100%; height:100%; }
+    .inv-thumb-video { background:#111; color:#fff; font-size:.62rem; font-weight:700; flex-direction:column; gap:2px; }
+    .inv-no-media { padding:16px; font-size:.85rem; color:#9aa0a6; text-align:center; }
 
-    .modal-close {
-      position:absolute; top:14px; right:14px;
-      width:36px; height:36px; border-radius:50%;
-      background:rgba(0,0,0,0.5); border:none; color:#fff;
-      font-size:1.2rem; cursor:pointer; display:flex;
-      align-items:center; justify-content:center;
-      transition:background 0.2s ease; z-index:10;
+    /* Right: detail body */
+    .inv-detail-body { padding:28px 32px 32px; overflow-y:auto; }
+    @media(max-width:680px){ .inv-detail-body{ padding:20px; } }
+
+    .inv-detail-cat { font-size:.72rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#2954A0; margin:0 0 8px; }
+    .inv-detail-name { font-family:'Barlow',sans-serif; font-size:clamp(1.3rem,3vw,1.8rem); font-weight:900; color:#111; line-height:1.2; margin:0 0 16px; }
+
+    /* Description box — light grey rounded (matches screenshot style) */
+    .inv-detail-desc-box {
+      background:#f4f5f7; border-radius:10px; padding:16px 18px; margin-bottom:18px;
     }
-    .modal-close:hover { background:rgba(0,0,0,0.8); }
+    .inv-detail-desc-box p { font-size:.93rem; color:#555; line-height:1.75; margin:0; }
 
-    .modal-body { padding:28px 32px 32px; }
-    .modal-cat { font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:2px; color:#2954A0; margin-bottom:8px; }
-    .modal-name {
-      font-family:'Barlow',sans-serif;
-      font-size:1.9rem;
-      line-height:1.2;
-      font-weight:900;
-      color:#111;
-      margin-bottom:8px;
-      letter-spacing:-0.02em;
-      text-shadow:0 1px 0 rgba(0,0,0,0.04);
+    /* Specification table */
+    .inv-spec-section { margin-bottom:18px; }
+    .inv-spec-section[hidden] { display:none; }
+    .inv-spec-heading {
+      font-family:'Barlow',sans-serif; font-size:.72rem; font-weight:800;
+      text-transform:uppercase; letter-spacing:2px; color:#173F8A;
+      margin:0 0 10px; padding-bottom:6px; border-bottom:1px solid #e5e7eb;
     }
-    .modal-size { font-size:0.9rem; color:#555; margin-bottom:16px; font-weight:700; }
+    .inv-spec-table { width:100%; border-collapse:collapse; font-size:.88rem; }
+    .inv-spec-table th { width:38%; padding:5px 8px 5px 0; font-weight:700; color:#333; text-align:left; vertical-align:top; }
+    .inv-spec-table td { padding:5px 0; color:#555; vertical-align:top; }
+    .inv-spec-table tr + tr th,
+    .inv-spec-table tr + tr td { border-top:1px solid #f0f0f0; }
 
-    .modal-section-title {
-      font-family:'Barlow',sans-serif; font-size:0.8rem; font-weight:800;
-      text-transform:uppercase; letter-spacing:1.5px; color:#173F8A;
-      margin:20px 0 8px; padding-bottom:6px; border-bottom:2px solid #EFF4FB;
+    /* Uses */
+    .inv-detail-section { margin-bottom:18px; }
+    .inv-detail-section-heading { font-family:'Barlow',sans-serif; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:2px; color:#173F8A; margin:0 0 8px; padding-bottom:6px; border-bottom:1px solid #e5e7eb; }
+    .inv-detail-uses { margin:0; padding:0; list-style:none; }
+    .inv-detail-uses li { position:relative; padding-left:20px; margin-bottom:5px; font-size:.9rem; color:#555; line-height:1.65; }
+    .inv-detail-uses li::before { position:absolute; left:0; color:#173F8A; content:'✓'; font-weight:800; }
+
+    /* News banner */
+    .inv-detail-news { padding:12px 16px; border-left:4px solid #2954A0; border-radius:0 7px 7px 0; background:#EFF4FB; font-size:.88rem; color:#333; line-height:1.6; }
+    .inv-detail-news strong { display:block; margin-bottom:4px; color:#173F8A; }
+
+    @media(max-width:640px){
+      .products-toolbar { padding:10px 16px; }
+      .inventory-section { padding:16px 16px 0; }
     }
-    .modal-desc { color:#555; font-size:0.92rem; line-height:1.75; }
-    .modal-uses { list-style:none; padding:0; }
-    .modal-uses li {
-      font-size:0.88rem; color:#555; line-height:1.6;
-      padding-left:18px; position:relative; margin-bottom:6px;
-    }
-    .modal-uses li::before { content:'✓'; position:absolute; left:0; color:#173F8A; font-weight:700; }
-
-    .modal-news {
-      background:#EFF4FB; border-left:4px solid #173F8A;
-      border-radius:0 6px 6px 0; padding:14px 16px; margin-top:8px;
-      font-size:0.88rem; color:#173F8A; line-height:1.65;
-    }
-    .modal-news strong { display:block; margin-bottom:4px; }
-
-
-
-    @media(max-width:768px) {
-      .products-toolbar { padding:12px 16px; }
-      .products-page { padding:32px 16px 60px; }
-      .inventory-section { padding:36px 16px 16px; }
-      .modal-body { padding:20px; }
-      .inventory-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-      .inventory-card-body { padding:14px; }
-      .inventory-detail-preview { height:260px; }
-      .inventory-detail-body { padding:24px 20px 28px; }
-    }
-    @media(max-width:560px) { .inventory-grid { grid-template-columns:1fr; } }
   </style>
   <link rel="stylesheet" href="../css/brand-refresh.css?v=2" />
 </head>
@@ -331,7 +252,7 @@
   <nav id="navbar" role="navigation" aria-label="Main navigation">
     <a href="../index.html" class="nav-logo" aria-label="River Trading Ltd Home">
       <img src="../images/logo-icon.png" alt="River Trading Ltd logo" onerror="this.style.display='none'" />
-      <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Rwanda Ltd</span></div>
+      <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Ltd</span></div>
     </a>
     <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -367,14 +288,13 @@
 
           </ul>
     </li>
-      <li class="has-dropdown"><a href="brands.html">Brands <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="brand-river.html">River</a></li><li><a href="brand-mirah.html">Mirah</a></li><li><a href="brand-diamondmix.html">Diamond Mix</a></li><li><a href="brand-magpow.html">MAGPOW</a></li></ul></li>
+      <li class="has-dropdown"><a href="brands.html">Brands <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="brand-river.html">RIVER&#174;</a></li><li><a href="brand-mirah.html">Mirah</a></li><li><a href="brands.html#meakida">Meakida</a></li><li><a href="brands.html#diamond-mix">Diamond Mix</a></li><li><a href="brands.html#magpow">MAGPOW</a></li></ul></li>
       <li><a href="events.html">Events</a></li>
       <li class="has-dropdown"><a href="branches.html">Branches <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="branches.html#nyarugenge">Nyarugenge Branch</a></li><li><a href="branches.html#muhima">Muhima Branch</a></li></ul></li>
       <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
     </ul>
   </nav>
-
-
+  <!-- Page hero -->
   <div class="page-hero">
     <div class="page-hero-content">
       <h1>Our <span>Products</span></h1>
@@ -384,109 +304,74 @@
     </div>
   </div>
 
-
-  <div class="products-toolbar" role="search" aria-label="Product search and filter">
+  <!-- Sticky toolbar: search + category tabs -->
+  <div class="products-toolbar" id="productsToolbar" role="search" aria-label="Product search and filter">
     <div class="search-wrap">
-      <input type="search" id="productSearch" placeholder="Search featured products…" aria-label="Search featured products" />
-      <button class="clear-search" id="clearSearch" aria-label="Clear search">&#215;</button>
+      <input type="search" id="stockSearch" placeholder="Search products…" aria-label="Search products" autocomplete="off" />
+      <button class="clear-search" id="stockSearchClear" aria-label="Clear search" type="button">&#215;</button>
       <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
     </div>
 
-    <span class="filter-chip" id="filterChip" hidden>
-      <span id="filterChipLabel"></span>
-      <button type="button" id="filterChipClear" aria-label="Clear category filter">&#215;</button>
-    </span>
+    <div class="stock-cat-tabs" id="stockCatTabs" role="tablist" aria-label="Product categories">
+      <!-- Built by item-catalog.js (categories sorted A–Z, All Products first) -->
+    </div>
 
-    <span class="product-count" id="productCount" aria-live="polite"></span>
-    <a href="#productGrid">Featured products</a>
+    <span class="stock-count" id="stockCount" aria-live="polite"></span>
   </div>
 
-
+  <!-- Catalogue -->
   <section class="inventory-section" id="inventoryCatalog" aria-label="Product catalogue">
     <h2 class="inventory-category-heading" id="inventoryCategoryHeading" hidden></h2>
-    <div class="inventory-grid" id="inventoryCards" aria-live="polite"></div>
-    <p class="inventory-empty" id="inventoryEmpty" hidden>No catalogue items are available.</p>
-    <nav class="pagination hidden" id="inventoryPagination" aria-label="Stock item pages">
-    </nav>
+    <div class="inventory-grid" id="inventoryCards" aria-live="polite" aria-busy="true"></div>
+    <p class="inventory-empty" id="inventoryEmpty" hidden>No products found.</p>
+    <nav class="pagination hidden" id="inventoryPagination" aria-label="Product pages"></nav>
   </section>
 
-  <div class="inventory-detail-overlay" id="inventoryDetail" role="dialog" aria-modal="true" aria-labelledby="inventoryDetailName" aria-hidden="true">
+  <!-- Product detail modal -->
+  <div class="inventory-detail-overlay" id="inventoryDetail" role="dialog" aria-modal="true"
+       aria-labelledby="invDetailName" aria-hidden="true">
     <div class="inventory-detail">
-      <button class="inventory-detail-close" id="inventoryDetailClose" type="button" aria-label="Close product details">&#215;</button>
-      <div class="inventory-media-list" id="inventoryMediaList" aria-label="Product photos and video"></div>
-      <div class="inventory-detail-preview" id="inventoryDetailPreview" hidden></div>
-      <div class="inventory-detail-body">
-        <p class="inventory-detail-category" id="inventoryDetailCategory"></p>
-        <h2 id="inventoryDetailName"></h2>
-        <p class="inventory-detail-subtitle" id="inventoryDetailSubtitle"></p>
-        <section class="inventory-detail-section">
-          <h3>About This Product</h3>
-          <p id="inventoryDetailAbout"></p>
-        </section>
-        <section class="inventory-detail-section">
-          <h3>How It's Used</h3>
-          <ul class="inventory-detail-uses" id="inventoryDetailUses"></ul>
-        </section>
-        <section class="inventory-detail-section">
-          <h3>Product News</h3>
-          <div class="inventory-detail-news" id="inventoryDetailNews"></div>
-        </section>
+      <button id="invDetailClose" type="button" aria-label="Close product details">&#215;</button>
+
+      <!-- Gallery (left column) -->
+      <div class="inv-detail-gallery">
+        <div class="inv-detail-preview" id="inventoryDetailPreview" hidden></div>
+        <div class="inv-thumb-strip" id="inventoryMediaList" aria-label="Product photos"></div>
+      </div>
+
+      <!-- Detail body (right column) -->
+      <div class="inv-detail-body">
+        <p class="inv-detail-cat"   id="invDetailCategory"></p>
+        <h2 class="inv-detail-name" id="invDetailName"></h2>
+
+        <!-- Description box -->
+        <div class="inv-detail-desc-box">
+          <p id="invDetailDesc"></p>
+        </div>
+
+        <!-- Specification table -->
+        <div class="inv-spec-section" id="invDetailSpecSection" hidden>
+          <p class="inv-spec-heading">Specification</p>
+          <table class="inv-spec-table" id="invDetailSpecList" aria-label="Product specifications"></table>
+        </div>
+
+        <!-- How it's used -->
+        <div class="inv-detail-section">
+          <p class="inv-detail-section-heading">How It&rsquo;s Used</p>
+          <ul class="inv-detail-uses" id="invDetailUses"></ul>
+        </div>
+
+        <!-- Product news -->
+        <div class="inv-detail-news" id="invDetailNews"></div>
       </div>
     </div>
   </div>
-
-
-  <main id="main-content" class="products-page" aria-label="Products catalogue" tabindex="-1">
-
-
-    <div class="no-results" id="noResults" role="alert" aria-live="polite">
-      <div class="nr-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#c4c9cf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px;display:inline-block;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-      <h3>No products found</h3>
-      <p>Try a different search term.</p>
-    </div>
-
-
-    <div class="product-grid" id="productGrid"></div>
-
-
-    <nav class="pagination hidden" id="pagination" aria-label="Product pages"></nav>
-
-  </main>
-
-
-  <div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
-    <div class="modal">
-      <div class="modal-img" id="modalImg">
-        <div class="modal-img-placeholder" id="modalImgPlaceholder"></div>
-        <img id="modalImgSrc" src="" alt="" style="display:none;" />
-      </div>
-      <button class="modal-close" id="modalClose" aria-label="Close product details">&#215;</button>
-      <div class="modal-body">
-        <p class="modal-cat" id="modalCat"></p>
-        <h2 class="modal-name" id="modalName"></h2>
-        <p class="modal-size" id="modalSize"></p>
-
-        <p class="modal-section-title">About This Product</p>
-        <p class="modal-desc" id="modalDesc"></p>
-
-        <p class="modal-section-title">How It's Used</p>
-        <ul class="modal-uses" id="modalUses"></ul>
-
-        <p class="modal-section-title">📰 Product News</p>
-        <div class="modal-news" id="modalNews"></div>
-
-
-      </div>
-    </div>
-  </div>
-
-
-  <footer role="contentinfo">
+<footer role="contentinfo">
   <div class="footer-main">
     <div class="footer-brand">
       <div class="nav-logo">
         <img src="../images/logo-icon.png" alt="River Trading Ltd" onerror="this.style.display='none'" />
-        <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Rwanda Ltd</span></div>
+        <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Ltd</span></div>
       </div>
       <p>Reliable industrial and general trading partner across Rwanda and East Africa.</p>
       <div class="social-links">
@@ -522,405 +407,12 @@
 </footer>
 
   <button id="scrollTop" aria-label="Scroll to top">&#8679;</button>
-  <script src="../js/main.js?v=5"></script>
-  <script src="../js/item-list-data.js"></script>
-  <script src="../js/item-list-media.js"></script>
-  <script src="../js/item-catalog.js"></script>
+  <script src="../js/main.js?v=9" defer></script>
+  <script src="../js/item-list-data.js" defer></script>
+  <script src="../js/item-list-media.js" defer></script>
+  <script src="../js/item-catalog.js" defer></script>
 
-  <script>
+  
 
-
-
-
-  const PRODUCTS = [
-
-
-    { id:'c1', name:'Car Wash Soap (RIVER®)', category:'cleaning', size:'500ml / 1L / 5L',
-      icon:'🚗', image:'../images/prod-carwash.jpg',
-      desc:'RIVER® Car Wash Soap is a premium formula containing active surfactants and conditioning agents that lift dirt and grime while leaving a protective shine. Free from harmful salts that corrode paint.',
-      uses:['Mix with water and apply with sponge or mitt','Safe on all paint types and finishes','Rinse off with clean water for streak-free shine','Use regularly to maintain vehicle appearance'],
-      news:'Now available in a new 5L bulk pack — ideal for car wash businesses. The formula has been improved with added wax for longer-lasting shine after washing.' },
-
-    { id:'c2', name:'Contact Adhesive (RIVER®)', category:'cleaning', size:'250ml / 500ml / 1L',
-      icon:'🔗', image:'../images/prod-adhesive.jpg',
-      desc:'RIVER® Contact Adhesive is a strong-bond solvent-based glue designed for bonding a wide variety of materials including leather, rubber, wood, fabric, and more.',
-      uses:['Mattresses and upholstered chairs','Shoe sole bonding and repair','Leather goods and accessories','Ceiling lining repairs','Paper and book binding'],
-      news:'Our contact adhesive now features an improved brush-on applicator in the 250ml size, making application cleaner and more precise.' },
-
-    { id:'c3', name:'Diamond-Mix Cleaner', category:'cleaning', size:'500ml / 1L',
-      icon:'💎', image:'../images/prod-diamond.jpg',
-      desc:'Diamond-Mix is a versatile multi-surface cleaning concentrate effective on floors, tiles, and hard surfaces. Leaves a fresh scent and streak-free finish.',
-      uses:['Dilute with water for floor mopping','Apply directly on tough stains','Safe on ceramic tiles, vinyl, and laminate','Suitable for commercial and residential use'],
-      news:'Diamond-Mix is now available in a new lemon-fresh variant alongside the classic formula.' },
-
-    { id:'c4', name:'Glass Cleaner (RIVER®)', category:'cleaning', size:'500ml / 1L',
-      icon:'🪟', image:'../images/prod-glass.jpg',
-      desc:'RIVER® Glass Cleaner (Glass Cleaner) is a fast-acting formula that removes fingerprints, dust, smudges, and grime from glass surfaces without leaving streaks or residue.',
-      uses:['Window and door glass panels','Car windscreens and mirrors','Bathroom mirrors and shower screens','Display cases and glass furniture','Eyeglasses and screen cleaning'],
-      news:'The new aerosol spray format makes application quicker and more even across large glass surfaces.' },
-
-    { id:'c5', name:'Nail Polish Remover (RIVER®)', category:'cleaning', size:'100ml / 250ml',
-      icon:'💅', image:'../images/prod-remover.jpg',
-      desc:'RIVER® Nail Polish Remover (Disolva) is an acetone-based solution that quickly dissolves nail polish, dried adhesive, stickers, and permanent marker ink.',
-      uses:['Removing nail polish from fingernails','Dissolving dried super glue and contact adhesive','Removing sticker residue from surfaces','Cleaning permanent marker from hard surfaces','Thinning certain paints and varnishes'],
-      news:'The 250ml bottle now comes with a precision dropper applicator for mess-free use.' },
-
-
-    { id:'h1', name:'Barbed Wire', category:'hardware', size:'Per Roll (100m)',
-      icon:'🔩', image:'../images/prod-barbed.jpg',
-      desc:'Heavy-gauge galvanised barbed wire for perimeter security, livestock fencing, and crop protection. Rust-resistant coating ensures long service life outdoors.',
-      uses:['Security perimeter fencing','Livestock containment and management','Crop and garden protection','Residence boundary fencing','Industrial compound security'],
-      news:'Now available in two gauges — standard (12.5G) and heavy-duty (11G) for reinforced security applications.' },
-
-    { id:'h2', name:'Caster Wheels (Swivel)', category:'hardware', size:'40mm / 50mm / 75mm',
-      icon:'🔄', image:'../images/prod-casters.jpg',
-      desc:'Swivel caster wheels (Roulettes) in multiple sizes for attaching to furniture, equipment, and carts to allow easy rolling movement.',
-      uses:['Trolleys and serving carts','Office furniture and chairs','Workshop equipment and tool carts','Medical and hospital trolleys','Retail display units'],
-      news:'New heavy-duty casters with brake lock mechanism now available for industrial trolley use.' },
-
-    { id:'h3', name:'Electrical Junction Box', category:'hardware', size:'60mm / 100mm / 150mm',
-      icon:'⚡', image:'../images/prod-junctionbox.jpg',
-      desc:'Steel junction boxes for protecting electrical wire connections in walls, ceilings, and conduit systems. Prevents short circuits and fire hazards at connection points.',
-      uses:['Protecting wire joins in wall installations','Ceiling light and switch wiring points','Outdoor electrical connections','Industrial wiring distribution points','Solar and generator installations'],
-      news:'The 150mm jumbo junction box is now stocked — ideal for high-density wiring points in commercial buildings.' },
-
-    { id:'h4', name:'Magnetic Spirit Level', category:'hardware', size:'30cm / 60cm / 100cm',
-      icon:'📏', image:'../images/prod-level.jpg',
-      desc:'A precision magnetic spirit level (Imibaho y\'amazi ifite rukuruzi) for checking horizontal and vertical alignment during construction, tiling, and carpentry.',
-      uses:['Checking wall and floor levelness','Door and window frame installation','Tile and paving alignment','Shelf and bracket installation','Carpentry and furniture assembly'],
-      news:'All sizes now feature dual-bubble vials for simultaneous horizontal and vertical reading.' },
-
-    { id:'h5', name:'Electrical Cable (1.5mm)', category:'hardware', size:'Per metre / Roll 100m',
-      icon:'⚡', image:'../images/prod-cable.jpg',
-      desc:'Flexible electrical cable for general household and small commercial wiring projects.',
-      uses:['Lighting circuits','Socket wiring','Small appliance installation','Low-voltage indoor circuits'],
-      news:'Commonly stocked in standard house-wiring lengths for quick supply.' },
-
-    { id:'h6', name:'Electrical Cable (2.5mm)', category:'hardware', size:'Per metre / Roll 100m',
-      icon:'⚡', image:'../images/prod-cable.jpg',
-      desc:'Standard 2.5mm copper cable for domestic power points, lighting, and light commercial installations.',
-      uses:['Home socket circuits','Switch and lighting loops','Office and retail wiring','Generator and inverter feed lines'],
-      news:'Available in custom-cut lengths and full rolls for project convenience.' },
-
-    { id:'h7', name:'Electrical Cable (4mm)', category:'hardware', size:'Per metre / Roll 100m',
-      icon:'⚡', image:'../images/prod-cable.jpg',
-      desc:'Heavy-duty 4mm cable for larger power loads and dependable distribution runs.',
-      uses:['Power distribution circuits','Heavy-duty domestic loads','Commercial equipment feeds','Workshop and factory cabling'],
-      news:'Ideal for medium-load installations that need extra current capacity.' },
-
-    { id:'h8', name:'Electrical Cable (6mm)', category:'hardware', size:'Per metre / Roll 100m',
-      icon:'⚡', image:'../images/prod-cable.jpg',
-      desc:'6mm electrical cable for more demanding power distribution and industrial applications.',
-      uses:['Sub-main wiring','Machine power lines','Industrial feeders','Large commercial installations'],
-      news:'A preferred choice for higher-load circuits and long cable runs.' },
-
-    { id:'h9', name:'Circuit Breaker (MCB)', category:'hardware', size:'6A / 10A / 16A / 20A / 32A',
-      icon:'⚡', image:'../images/prod-mcb.jpg',
-      desc:'Miniature circuit breakers for overload and short-circuit protection in electrical distribution boards.',
-      uses:['Distribution board protection','Apartment and office circuits','Solar system protection','Industrial and workshop panels'],
-      news:'Available in multiple ratings for residential and commercial electrical setups.' },
-
-    { id:'h10', name:'PVC Conduit Pipe', category:'hardware', size:'16mm / 20mm / 25mm / 32mm',
-      icon:'⚡', image:'../images/prod-conduit.jpg',
-      desc:'Durable PVC conduit for protecting electrical cables during wall, ceiling, and floor installations.',
-      uses:['Concealed wiring protection','Surface cable routes','Conduit installation in walls','Industrial panel and machine wiring'],
-      news:'Stocked in standard household and commercial sizes for smooth installation.' },
-
-    { id:'h11', name:'Distribution Board', category:'hardware', size:'6 Way / 8 Way / 12 Way',
-      icon:'⚡', image:'../images/prod-board.jpg',
-      desc:'Electrical distribution board for organizing and protecting circuits in residential or commercial buildings.',
-      uses:['Main power distribution','Building panel installation','Workshop and warehouse circuits','Commercial layouts'],
-      news:'Modular board options are available for faster planning and installation.' },
-
-    { id:'h12', name:'Light Switch & Socket Set', category:'hardware', size:'Single / Double / 3-Gang',
-      icon:'⚡', image:'../images/prod-switch.jpg',
-      desc:'Wall-mounted switch and socket sets for safe, neat, and functional electrical installations.',
-      uses:['Living room and bedroom wiring','Office and workshop power points','Kitchen and salon fittings','Retail and commercial spaces'],
-      news:'Flush-fitting models with safety shutter options are now available.' },
-
-    { id:'h13', name:'LED Batten Light', category:'hardware', size:'18W / 20W / 36W',
-      icon:'💡', image:'../images/prod-led.jpg',
-      desc:'Energy-saving LED batten light for commercial, office, and workshop lighting needs.',
-      uses:['Office and store lighting','Classrooms and warehouse lighting','Workshop illumination','General commercial lighting'],
-      news:'Available in high-output models for replacing older fluorescent fittings.' },
-
-    { id:'h14', name:'Electrical Tape', category:'hardware', size:'Standard 20m Roll',
-      icon:'⚡', image:'../images/prod-tape.jpg',
-      desc:'Insulating electrical tape for cable joints, repairs, bundling, and temporary protection during electrical work.',
-      uses:['Cable insulation','Joint wrapping','Wire bundling','Maintenance and repair work'],
-      news:'Heavy-duty tape is stocked for long-lasting insulation in difficult conditions.' },
-
-    { id:'h15', name:'Surge Protector', category:'hardware', size:'Single / Multi-outlet',
-      icon:'⚡', image:'../images/prod-surge.jpg',
-      desc:'Protects sensitive equipment from voltage spikes and unstable supply conditions.',
-      uses:['Computer workstation protection','TV and electronics safety','Office and server rooms','Solar system protection'],
-      news:'Multi-outlet units are available for office and retail workstations.' },
-
-    { id:'h16', name:'3-Pin Plug & Socket', category:'hardware', size:'10A / 13A / 15A',
-      icon:'⚡', image:'../images/prod-plug.jpg',
-      desc:'Reliable plug and socket sets for appliances, extension leads, and power access points.',
-      uses:['Appliance connection points','Extension lead assembly','Office equipment supply','Workshop access points'],
-      news:'15A heavy-duty models are stocked for higher-power appliances and tools.' },
-
-    { id:'h17', name:'Lamp Holder', category:'hardware', size:'E27 / E14 / 2-Pin',
-      icon:'💡', image:'../images/prod-lamp.jpg',
-      desc:'Lamp holder for safe bulb mounting in homes, shops, and commercial lighting systems.',
-      uses:['Indoor lighting fixtures','Workshop lamps','Decorative lighting','Bulb replacements'],
-      news:'Standard household and compact socket types are available for quick replacement.' },
-
-    { id:'h18', name:'Cable Clip / Fastener', category:'hardware', size:'Small / Medium / Large',
-      icon:'📎', image:'../images/prod-cableclip.jpg',
-      desc:'Cable clips used to secure and arrange wires neatly along walls and surfaces.',
-      uses:['Wall-mounted cable fixing','Ceiling wire management','Workshop organization','Neat indoor installations'],
-      news:'Clip sizes are available to match both light and heavy cable bundles.' },
-
-    { id:'h19', name:'Terminal Block', category:'hardware', size:'2 Way / 4 Way / 6 Way',
-      icon:'🔧', image:'../images/prod-terminal.jpg',
-      desc:'Electrical terminal block for connecting and securing multiple wires in a tidy enclosure.',
-      uses:['Control panels','Distribution boards','Machine wiring','Maintenance connections'],
-      news:'Ideal for organizing safe and clean wiring in control cabinets.' },
-
-    { id:'h20', name:'Electrical Ceiling Rose', category:'hardware', size:'Standard / Double',
-      icon:'💡', image:'../images/prod-rosette.jpg',
-      desc:'Ceiling rose for secure and tidy connection of pendant lights and lamp fittings.',
-      uses:['Pendant light installation','Living room lamps','Office lighting points','Decorative lighting fixtures'],
-      news:'Double-rose versions are available for multiple lighting points in one fitting.' },
-
-
-    { id:'hh1', name:'Dog Shampoo (RIVER®)', category:'household', size:'250ml / 500ml',
-      icon:'🐕', image:'../images/prod-dogshampoo.jpg',
-      desc:'RIVER® Dog Shampoo is a gentle yet effective formula for cleaning and conditioning your dog\'s coat. Removes dirt, parasites, and odor while keeping skin healthy.',
-      uses:['Regular bathing for pet hygiene','Removing mud, dust, and debris from coat','Treating mild skin conditions with regular use','Maintaining coat softness and shine'],
-      news:'New variant with added aloe vera extract for dogs with sensitive or dry skin.' },
-
-    { id:'hh2', name:'Insect Repellent (RIVER®)', category:'household', size:'100ml spray',
-      icon:'🦟', image:'../images/prod-insect.jpg',
-      desc:'RIVER® Insect Repellent is a dual-function product: a pump spray that repels mosquitoes, and a small compartment with refillable liquid. Effective for up to 8 hours.',
-      uses:['Apply to exposed skin before outdoor activities','Use indoors at bedtime for overnight protection','Spray around doors and windows','Safe for adults and children over 2 years'],
-      news:'The refillable bottle design means you only need to buy the spray once — just purchase the refill liquid.' },
-
-    { id:'hh3', name:'Rain Coat (RIVER®)', category:'household', size:'S / M / L / XL / XXL',
-      icon:'🌧️', image:'../images/prod-raincoat.jpg',
-      desc:'RIVER® Rain Coat is a lightweight waterproof coat designed to keep you dry during rain. Available in multiple sizes for men, women, and children.',
-      uses:['Daily commuting and outdoor walks','Agricultural and fieldwork in wet weather','Construction site use','Sporting events and outdoor activities'],
-      news:'New reflective strip variant now available for improved visibility during night-time rain.' },
-
-
-    { id:'l1', name:'Machine Lubricant (RIVER®)', category:'lubricants', size:'500ml / 1L / 5L / 20L',
-      icon:'🛢️', image:'../images/prod-lubricant.jpg',
-      desc:'RIVER® Multipurpose Machine Lubricant is a high-performance oil that reduces friction, prevents rust and corrosion, and extends the life of mechanical components.',
-      uses:['Metal-to-metal moving parts in machinery','Bicycle and motorcycle chains','Door hinges and locks','Power tools and hand tools','Agricultural equipment maintenance'],
-      news:'The 20L industrial drum is now available for businesses with high-volume machinery maintenance needs.' },
-
-    { id:'l2', name:'Multipurpose Oil (RIVER®)', category:'lubricants', size:'200ml / 500ml',
-      icon:'💧', image:'../images/prod-oil.jpg',
-      desc:'A light-viscosity multipurpose oil for general household and workshop lubrication tasks. Penetrates rust and loosens seized components easily.',
-      uses:['Loosening rusty nuts and bolts','Lubricating squeaky hinges','Protecting metal tools from rust','Electrical contact cleaning','Waterproofing leather and rubber seals'],
-      news:'Now available with a precision long-nozzle applicator for hard-to-reach lubrication points.' },
-
-
-    { id:'s1', name:'Safety Helmet (Hard Hat)', category:'safety', size:'One Size Adjustable',
-      icon:'⛑️', image:'../images/prod-helmet.jpg',
-      desc:'High-impact polycarbonate safety helmet (Ingofero y\'ubwirinzi) for head protection on construction sites, in workshops, and during industrial work.',
-      uses:['Construction site workers','Workshop and factory floor','Mining and quarry operations','Electrical work environments','Any environment with overhead hazards'],
-      news:'New ventilated design available — provides airflow to keep workers cool without compromising protection.' },
-
-
-    { id:'t1', name:'Glass Cutter (Aka Kuma)', category:'tools', size:'Standard / Heavy Duty',
-      icon:'🪟', image:'../images/prod-glasscutter.jpg',
-      desc:'A diamond-tipped glass scoring tool (Aka kuma gakata ibirahure) for cutting glass panels cleanly along a scored line. The hardened diamond tip scores without cracking.',
-      uses:['Cutting window and door glass panes','Mirror cutting and shaping','Stained glass work','Custom aquarium glass fitting','Replacing broken glass panels'],
-      news:'The new heavy-duty version features a tungsten carbide wheel that lasts 3x longer than standard diamond tips.' },
-
-    { id:'t2', name:'Pneumatic Nail Gun (Air)', category:'tools', size:'18 Gauge / 16 Gauge',
-      icon:'🔨', image:'../images/prod-nailgun.jpg',
-      desc:'An air-powered nail gun (Inyundo ikoresha umwuka) for fast, precise fastening of nails into wood. Powered by a compressed air compressor.',
-      uses:['Timber frame construction','Hardwood flooring installation','Roofing and decking','Cabinet and furniture making','Interior trim and molding work'],
-      news:'Compatible with both 18G brad nails and 16G finish nails. Now sold with a starter pack of 500 nails.' },
-
-    { id:'t3', name:'Iranda (Wood Planer)', category:'tools', size:'Block / Bench',
-      icon:'🪵', image:'../images/prod-planer.jpg',
-      desc:'The Iranda is a manual wood planer used by carpenters and woodworkers to smooth, flatten, and shape wooden surfaces and edges.',
-      uses:['Smoothing rough-sawn timber','Flattening warped or uneven boards','Chamfering and bevelling wood edges','Fitting doors and window frames','Furniture surface preparation'],
-      news:'The new bench planer version offers wider blade coverage for large-surface planning in professional workshops.' },
-
-    { id:'t4', name:'Tenayi (Wire Plier / Puller)', category:'tools', size:'Standard',
-      icon:'🔌', image:'../images/prod-tenayi.jpg',
-      desc:'The Tenayi is a specialty plier tool designed for electricians and craftsmen. It bends, cuts, and pulls wires through conduit, wood, and other materials.',
-      uses:['Pulling electrical cables through conduit','Bending and shaping wire for installations','Removing nails and staples from timber','Threading wires through tight spaces','General electrical and craft wire work'],
-      news:'Now features a rubber-grip handle for improved comfort and safety when working with live low-voltage wires.' },
-
-  ];
-
-
-
-
-  const PER_PAGE = 6;
-  const CAT_LABELS = {
-    cleaning:  'Cleaning Products',
-    hardware:  'Hardware & Construction',
-    household: 'Household Essentials',
-    lubricants:'Lubricants & Oils',
-    safety:    'Safety Equipment',
-    tools:     'Tools & Equipment'
-  };
-  const CAT_ORDER = ['cleaning','hardware','household','lubricants','safety','tools'];
-
-  let currentPage = 1;
-  let activeCat   = null;
-
-
-  const allProducts = PRODUCTS.slice().sort((a,b) => {
-    const d = CAT_ORDER.indexOf(a.category) - CAT_ORDER.indexOf(b.category);
-    return d !== 0 ? d : a.name.localeCompare(b.name);
-  });
-
-  function renderCard(p) {
-    return `
-      <article class="prod-card" data-id="${p.id}" data-name="${p.name.toLowerCase()}" data-cat="${p.category}"
-        onclick="openModal('${p.id}')" role="button" tabindex="0"
-        aria-label="View details for ${p.name}"
-        onkeydown="if(event.key==='Enter'||event.key===' ')openModal('${p.id}')">
-        <div class="prod-img">
-          <span class="prod-cat-badge">${p.category.charAt(0).toUpperCase()+p.category.slice(1)}</span>
-          <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="prod-img-placeholder" style="display:none;">${p.icon}</div>
-        </div>
-        <div class="prod-body">
-          <div class="prod-name">${p.name}</div>
-          <div class="prod-size">&#128230; ${p.size}</div>
-          <div class="prod-footer" style="margin-top:auto; padding-top:12px;">
-            <button class="btn-view" aria-label="View more details for ${p.name}" tabindex="-1">
-              View More &#8594;
-            </button>
-          </div>
-        </div>
-      </article>`;
-  }
-
-
-  function pagerHTML(page, pages) {
-    if (pages <= 1) return '';
-    let html = `<button class="page-btn" data-page="${page-1}"${page === 1 ? ' disabled' : ''}>&#8249; Prev</button>`;
-    let from = 1, to = pages;
-    if (pages > 9) { from = Math.max(1, Math.min(page - 2, pages - 4)); to = Math.min(pages, from + 4); }
-    if (from > 1) {
-      html += `<button class="page-btn" data-page="1">1</button>`;
-      if (from > 2) html += `<span class="page-dots">&#8230;</span>`;
-    }
-    for (let i = from; i <= to; i++) {
-      html += `<button class="page-btn${i === page ? ' active' : ''}" data-page="${i}"`
-            + ` aria-label="Page ${i}"${i === page ? ' aria-current="page"' : ''}>${i}</button>`;
-    }
-    if (to < pages) {
-      if (to < pages - 1) html += `<span class="page-dots">&#8230;</span>`;
-      html += `<button class="page-btn" data-page="${pages}">${pages}</button>`;
-    }
-    html += `<button class="page-btn" data-page="${page+1}"${page === pages ? ' disabled' : ''}>Next &#8250;</button>`;
-    return html;
-  }
-
-  const gridEl       = document.getElementById('productGrid');
-  const paginationEl = document.getElementById('pagination');
-  const noResultsEl  = document.getElementById('noResults');
-  const countEl      = document.getElementById('productCount');
-  const searchInput  = document.getElementById('productSearch');
-  const clearBtn     = document.getElementById('clearSearch');
-  const filterChip   = document.getElementById('filterChip');
-
-  function render() {
-    const q = searchInput.value.toLowerCase().trim();
-    const list = allProducts.filter(p => {
-      const catOk  = !activeCat || p.category === activeCat;
-      const textOk = !q || p.name.toLowerCase().includes(q)
-                          || p.desc.toLowerCase().includes(q)
-                          || p.category.includes(q);
-      return catOk && textOk;
-    });
-
-    const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
-    if (currentPage > pages) currentPage = pages;
-    const start = (currentPage - 1) * PER_PAGE;
-
-    gridEl.innerHTML = list.slice(start, start + PER_PAGE).map(renderCard).join('');
-
-    countEl.textContent = list.length + ' product' + (list.length !== 1 ? 's' : '')
-                        + (activeCat ? ' in ' + CAT_LABELS[activeCat] : '');
-    clearBtn.classList.toggle('visible', q.length > 0);
-    noResultsEl.classList.toggle('visible', list.length === 0);
-
-    filterChip.hidden = !activeCat;
-    if (activeCat) document.getElementById('filterChipLabel').textContent = CAT_LABELS[activeCat] || activeCat;
-
-    paginationEl.classList.toggle('hidden', list.length === 0 || pages <= 1);
-    paginationEl.innerHTML = (list.length > 0 && pages > 1) ? pagerHTML(currentPage, pages) : '';
-  }
-
-  function goToPage(page) {
-    currentPage = page;
-    render();
-    const top = document.querySelector('.products-page').offsetTop - 90;
-    window.scrollTo({ top: top, behavior: 'smooth' });
-  }
-
-  paginationEl.addEventListener('click', e => {
-    const btn = e.target.closest('.page-btn');
-    if (!btn || btn.disabled) return;
-    goToPage(parseInt(btn.dataset.page, 10));
-  });
-
-  searchInput.addEventListener('input', () => { currentPage = 1; render(); });
-  clearBtn.addEventListener('click', () => {
-    searchInput.value = ''; currentPage = 1; render(); searchInput.focus();
-  });
-
-  document.getElementById('filterChipClear').addEventListener('click', () => {
-    activeCat = null; currentPage = 1;
-    history.replaceState(null, '', window.location.pathname);
-    render();
-  });
-
-
-  (function applyURLCat() {
-    const cat = new URLSearchParams(window.location.search).get('cat');
-    if (cat && CAT_LABELS[cat]) activeCat = cat;
-  })();
-
-
-  function openModal(id) {
-    const p = PRODUCTS.find(x => x.id === id);
-    if (!p) return;
-    document.getElementById('modalCat').textContent    = p.category.charAt(0).toUpperCase() + p.category.slice(1);
-    document.getElementById('modalName').textContent   = p.name;
-    document.getElementById('modalSize').textContent   = '📦 Available sizes: ' + p.size;
-    document.getElementById('modalDesc').textContent   = p.desc;
-    document.getElementById('modalNews').innerHTML     = '<strong>🔔 Latest:</strong>' + p.news;
-    document.getElementById('modalImgPlaceholder').textContent = p.icon;
-    const imgEl = document.getElementById('modalImgSrc');
-    imgEl.src = p.image; imgEl.alt = p.name;
-    imgEl.style.display = '';
-    imgEl.onerror = () => { imgEl.style.display='none'; };
-    document.getElementById('modalUses').innerHTML = p.uses.map(u => `<li>${u}</li>`).join('');
-    document.getElementById('productModal').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal() {
-    document.getElementById('productModal').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  document.getElementById('modalClose').addEventListener('click', closeModal);
-  document.getElementById('productModal').addEventListener('click', e => {
-    if (e.target === document.getElementById('productModal')) closeModal();
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-
-
-  render();
-  </script>
-
-  <script src="../js/gallery.js?v=2"></script>
 </body>
 </html>

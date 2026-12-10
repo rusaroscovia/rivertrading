@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -112,7 +112,7 @@
 
 
     .content-section { padding:64px 40px; max-width:1180px; margin:0 auto; }
-    .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:22px; }
+    .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:48px; max-width:1060px; margin:0 auto; }
     .info-card2 { background:#fff; border:1px solid #f0f0f0; border-radius:12px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.07); transition:all .3s ease; display:flex; flex-direction:column; }
     .info-card2:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(0,0,0,.12); }
     .card-top { height:8px; background:linear-gradient(90deg,#173F8A,#D71920); }
@@ -132,11 +132,9 @@
     @media(max-width:768px){ .content-section,.page-hero{ padding-left:20px; padding-right:20px; } }
 
 
-    .branch-photo { position:relative; height:170px; background:#f8f9fa; border-bottom:1px dashed #e2e5e9; overflow:hidden; }
-    .branch-photo-ph { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#173F8A; background:linear-gradient(135deg,#f2f7f4,#e7efe9); font-size:2rem; text-align:center; padding:14px; }
-    .branch-photo-ph img { width:36px; height:36px; object-fit:contain; }
-    .branch-photo-ph small { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; line-height:1.5; }
-    .branch-photo-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
+    .branch-photo { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:14px; background:#f8f9fa; border-bottom:1px dashed #e2e5e9; }
+    .branch-photo-slot { min-height:150px; display:flex; align-items:center; justify-content:center; padding:8px; border:2px dashed #cbd5e1; border-radius:8px; background:#f2f7f4; color:#173F8A; font-family:'Barlow',sans-serif; font-size:.7rem; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:.5px; }
+    #main-content .branch-photo-img { display:block; width:100%; min-width:0; height:150px; object-fit:cover; border-radius:8px; }
     .info-card2 .branch-photo + .card-body { padding-top:18px; }
 
     #muhima, #nyarugenge { scroll-margin-top: 100px; }
@@ -150,7 +148,7 @@
   <nav id="navbar" role="navigation" aria-label="Main navigation">
   <a href="../index.html" class="nav-logo" aria-label="River Trading Ltd Home">
     <img src="../images/logo-icon.png" alt="River Trading Ltd logo" onerror="this.style.display='none'" />
-    <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Rwanda Ltd</span></div>
+    <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Ltd</span></div>
   </a>
   <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-menu" role="menubar">
@@ -161,7 +159,7 @@
       <ul class="dropdown"><li><a href="services.html#wholesale-retail">Wholesale &amp; Retail Distribution</a></li><li><a href="services.html#import-export">Import &amp; Export Operations</a></li><li><a href="services.html#local-manufacturing">Local Manufacturing &amp; Production</a></li><li><a href="services.html#shopping-delivery">In-Store Shopping, Pick-Up &amp; Delivery</a></li><li><a href="services.html#project-supply">B2B &amp; Project Supply</a></li></ul></li>
     <li class="has-dropdown"><a href="products.html">Products <span class="drop-arrow">&#9660;</span></a>
       <ul class="dropdown"><li><a href="products.html#inventoryCatalog">All Products</a></li><li><a href="cat-agriculture.html">Agriculture</a></li><li><a href="cat-chemical.html">Chemical Products</a></li><li><a href="cat-construction.html">Construction</a></li><li><a href="cat-electrical.html">Electrical</a></li><li><a href="cat-handtools.html">Hand Tools</a></li><li><a href="party-supplies.html">Party Supplies</a></li><li><a href="safety-equipment.html">Safety Equipment</a></li><li><a href="salon-assets.html">Salon Assets</a></li><li><a href="cat-sanitary.html">Sanitary Products</a></li><li><a href="special-products.html">Special Products</a></li><li><a href="tailoring.html">Tailoring</a></li></ul></li>
-    <li class="has-dropdown"><a href="brands.html">Brands <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="brand-river.html">River</a></li><li><a href="brand-mirah.html">Mirah</a></li><li><a href="brand-diamondmix.html">Diamond Mix</a></li><li><a href="brand-magpow.html">MAGPOW</a></li></ul></li>
+    <li class="has-dropdown"><a href="brands.html">Brands <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="brand-river.html">RIVER&#174;</a></li><li><a href="brand-mirah.html">Mirah</a></li><li><a href="brands.html#meakida">Meakida</a></li><li><a href="brands.html#diamond-mix">Diamond Mix</a></li><li><a href="brands.html#magpow">MAGPOW</a></li></ul></li>
     <li><a href="events.html">Events</a></li>
     <li class="has-dropdown"><a href="branches.html">Branches <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="branches.html#nyarugenge">Nyarugenge Branch</a></li><li><a href="branches.html#muhima">Muhima Branch</a></li></ul></li>
     <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
@@ -180,7 +178,11 @@
   <div class="card-grid">
 <div id="nyarugenge" class="info-card2 reveal">
       <div class="card-top"></div>
-      <div class="branch-photo"><span class="branch-photo-ph"><img src="../images/location-pin.png" alt="" aria-hidden="true" /><small>Branch photo coming soon</small></span></div>
+      <div class="branch-photo" aria-label="Nyarugenge branch photos">
+        <div class="branch-photo-slot">Branch photo 1</div>
+        <div class="branch-photo-slot">Branch photo 2</div>
+        <div class="branch-photo-slot">Branch photo 3</div>
+      </div>
       <div class="card-body">
         <div class="card-icon"><img class="branch-location-mark" src="../images/location-pin.png" alt="" aria-hidden="true" /></div>
         <span class="tag branch">Branch</span>
@@ -191,7 +193,11 @@
     </div>
 <div id="muhima" class="info-card2 reveal">
       <div class="card-top"></div>
-      <div class="branch-photo"><span class="branch-photo-ph"><img src="../images/location-pin.png" alt="" aria-hidden="true" /><small>Branch photo coming soon</small></span></div>
+      <div class="branch-photo" aria-label="Muhima branch photos">
+        <div class="branch-photo-slot">Branch photo 1</div>
+        <div class="branch-photo-slot">Branch photo 2</div>
+        <div class="branch-photo-slot">Branch photo 3</div>
+      </div>
       <div class="card-body">
         <div class="card-icon"><img class="branch-location-mark" src="../images/location-pin.png" alt="" aria-hidden="true" /></div>
         <span class="tag branch">Branch</span>
@@ -207,7 +213,7 @@
     <div class="footer-brand">
       <div class="nav-logo">
         <img src="../images/logo-icon.png" alt="River Trading Ltd" onerror="this.style.display='none'" />
-        <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Rwanda Ltd</span></div>
+        <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Ltd</span></div>
       </div>
       <p>Reliable industrial and general trading partner across Rwanda and East Africa.</p>
       <div class="social-links">

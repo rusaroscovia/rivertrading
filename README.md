@@ -1,114 +1,87 @@
-# River Trading Ltd Website
+# River Trading Ltd — Official Website
 
-**Quality and Good Service**
+Business website for River Trading Ltd, a Rwandan import, export, and trading company based in Kigali.
 
-The River Trading Ltd website presents the company, its product catalogue, brands, services, locations, and news. It is designed to help customers across Rwanda and the wider East African region learn about the company and find the products and support they need.
+---
 
-**Live website:** [rivertradingltd.com](https://www.rivertradingltd.com/)
+## Running the site
 
-## About River Trading Ltd
+This is a static HTML/CSS/JavaScript website — no server or build step required.
 
-River Trading Ltd is a Kigali-based import, export, distribution, and manufacturing company. The company serves individual customers, businesses, contractors, and hardware retailers with construction, electrical, plumbing, industrial, household, and hygiene products.
+**Open locally:**
+1. Clone or download the repository
+2. Open `index.html` in any browser
 
-Alongside its distribution and trading operations, River Trading produces selected cleaning, hygiene, and car-care products under the RIVER® and MIRAH® brands.
+**That's it.** No `npm install`, no compilation, no backend.
 
-## Website sections
+---
 
-| Section | What visitors can find |
-| --- | --- |
-| Home | Company introduction, featured products, and key links |
-| About | Company background, mission, vision, and team |
-| Products | Product catalogue, category pages, search, and filtering |
-| Services | Wholesale and retail distribution, import and export, local manufacturing, shopping and delivery, and project supply |
-| Brands | RIVER®, MIRAH®, Diamond Mix, and MAGPOW |
-| Branches | Branch information and locations |
-| Events | Company events, achievements, award images, and event media |
-| Blogs | Company stories and updates |
-| Contact | Contact information and customer enquiry form |
+## Structure
 
-## Technology
-
-The website uses browser-native technologies and does not depend on a front-end framework.
-
-| Technology | Role |
-| --- | --- |
-| HTML5 | Page structure and content |
-| CSS3 | Layout, responsive styling, and visual design |
-| JavaScript (ES6+) | Navigation, product search, galleries, sliders, forms, and data-driven content |
-| Node.js built-in modules | Lightweight local web server for previewing the site |
-
-There is no package installation or asset compilation step for local development. The website's content and interactions run in the browser; Node.js is used to serve the files locally.
-
-## Project structure
-
-```text
+```
 river-trading-website/
-├── index.html                 # Home page
-├── pages/                     # About, products, services, brands, events, and other pages
+├── index.html              # Homepage
 ├── css/
-│   ├── style.css              # Shared site styles
-│   └── brand-refresh.css      # Brand presentation styles
+│   ├── style.css           # Global styles
+│   └── brand-refresh.css   # Brand colour overrides
 ├── js/
-│   ├── *-products-data.js     # Product category data
-│   ├── event-media-data.js    # Event and award content
-│   ├── event-gallery.js       # Event gallery and image viewer
-│   ├── landing-photos.js      # Home-page photography data
-│   ├── item-list-data.js      # Product catalogue data
-│   ├── main.js                # Shared site interactions
-│   └── product-search.js      # Product search and filtering
-├── images/                    # Logos, product photos, event images, and other artwork
-├── videos/                    # Video assets
-├── serve-site.js              # Local preview server
-├── run-website.cmd            # Windows launcher
-├── robots.txt                 # Search engine crawling rules
-└── sitemap.xml                # Public page sitemap
+│   ├── main.js             # Shared nav, scroll, WhatsApp button
+│   ├── item-list-data.js   # Product catalogue (791 products)
+│   ├── item-list-media.js  # Product images and detail content
+│   └── item-catalog.js     # Catalogue renderer, filtering, search
+├── images/
+│   ├── products/           # Product photos (add here)
+│   └── landing-slides/     # Homepage hero slides
+└── pages/
+    ├── about.html
+    ├── services.html
+    ├── products.html
+    ├── brands.html
+    ├── blogs.html
+    ├── contact.html
+    └── branches.html
 ```
 
-## Run the website locally
+---
 
-### Requirements
+## Adding product images
 
-- Node.js with ES module support. The local server has been verified with Node.js 22.
+1. Save photos to `images/products/` — name them clearly, e.g. `cable-tie-1.jpg`
+2. Open `js/item-list-media.js`
+3. Find the product's `sn` in `js/item-list-data.js`
+4. Add an entry — the first image in the array is the card cover, the rest appear in the gallery
 
-### Start
+---
 
-On Windows, double-click `run-website.cmd`. Or open a terminal in the project folder and run:
+## Adding a new product
 
-```sh
-node serve-site.js
+Open `js/item-list-data.js` and add an object to the array:
+
+```js
+{
+  "sn": "1724",
+  "item": "PRODUCT NAME",
+  "specification": "Size A / Size B / Size C",
+  "code": "",
+  "piecesPerCarton": "12"
+}
 ```
 
-Open [http://localhost:8000](http://localhost:8000) in your browser. Keep the terminal open while previewing the site; press `Ctrl+C` to stop the server.
+Products are sorted A–Z automatically by the catalogue script.
 
-To run on another port, set the `PORT` environment variable.
+---
 
-**PowerShell**
+## Deploying to rivertradingltd.com
 
-```powershell
-$env:PORT = 8080
-node serve-site.js
-```
+1. Log into your hosting at **esicia.rw** or **kaneza.com**
+2. Open **File Manager → public_html**
+3. Upload all files from this folder into `public_html`
+4. Make sure `index.html` sits directly inside `public_html`
 
-**macOS, Linux, or a Unix-compatible shell**
+---
 
-```sh
-PORT=8080 node serve-site.js
-```
+## Stack
 
-Then visit [http://localhost:8080](http://localhost:8080).
-
-## Maintaining website content
-
-Most updates can be made directly in the existing HTML or JavaScript files:
-
-- **Pages and copy:** Edit `index.html` or the relevant page in `pages/`.
-- **Shared design:** Edit `css/style.css`. Brand-specific presentation is in `css/brand-refresh.css`.
-- **Products:** Update the relevant product data file in `js/`.
-- **Events and awards:** Update `js/event-media-data.js` and add media to `images/events/`. See [`images/events/README.md`](images/events/README.md) for the media format.
-- **Home-page photos:** Update `js/landing-photos.js` and add the referenced image files.
-
-Keep media paths consistent with the location of each file, then preview the affected page locally before publishing.
-
-## Deployment
-
-The public site is available at [rivertradingltd.com](https://www.rivertradingltd.com/). `serve-site.js` is for local preview; production hosting and deployment are managed separately.
+- HTML5, CSS3, Vanilla JavaScript
+- Fonts: Barlow + Inter via Google Fonts
+- No frameworks, no build tools, no dependencies

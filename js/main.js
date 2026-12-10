@@ -1,12 +1,7 @@
-
-
-
-
-document.documentElement.classList.add('js');
+﻿document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', () => {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-
 
   const navbar = document.getElementById('navbar');
   const scrollTopBtn = document.getElementById('scrollTop');
@@ -23,7 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
     'special-products.html',
     'tailoring.html'
   ]);
-  if (categoryPageFiles.has(window.location.pathname.split('/').pop())) {
+  const currentPageFile = window.location.pathname.split('/').pop();
+  if (categoryPageFiles.has(currentPageFile)) {
     document.querySelector('.subcat-nav')?.remove();
   }
 
@@ -35,6 +31,23 @@ document.addEventListener('DOMContentLoaded', () => {
   whatsappButton.setAttribute('aria-label', 'Chat with River Trading on WhatsApp');
   whatsappButton.title = 'Chat with us on WhatsApp';
   const stylesheet = document.querySelector('link[rel="stylesheet"][href*="style.css"]');
+  const isProductPage = categoryPageFiles.has(currentPageFile) || currentPageFile === 'products.html';
+  if (isProductPage && currentPageFile !== 'products.html') {
+    
+    
+    const productCardStylesheet = document.createElement('link');
+    productCardStylesheet.rel = 'stylesheet';
+    productCardStylesheet.href = new URL('../css/product-card-gallery.css?v=2', stylesheet.href).href;
+    document.head.appendChild(productCardStylesheet);
+
+    const productDetailScript = document.createElement('script');
+    productDetailScript.src = new URL('../js/product-detail-modal.js?v=2', stylesheet.href).href;
+    document.body.appendChild(productDetailScript);
+
+    const productImageViewerScript = document.createElement('script');
+    productImageViewerScript.src = new URL('../js/product-image-viewer.js?v=2', stylesheet.href).href;
+    document.body.appendChild(productImageViewerScript);
+  }
   const whatsappIcon = document.createElement('img');
   whatsappIcon.src = new URL('../images/whatsapp-icon-round.png', stylesheet.href).href;
   whatsappIcon.alt = '';
@@ -59,7 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-
     const sections = document.querySelectorAll('section[id]');
     sections.forEach(sec => {
       const top = sec.getBoundingClientRect().top;
@@ -73,13 +85,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-
   if (scrollTopBtn) {
     scrollTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: motionPreference.matches ? 'auto' : 'smooth' });
     });
   }
-
 
   const hamburger = document.querySelector('.hamburger');
   const navMenu   = document.querySelector('.nav-menu');
@@ -93,7 +103,6 @@ document.addEventListener('DOMContentLoaded', () => {
       navMenu.classList.toggle('open');
       hamburger.setAttribute('aria-expanded', hamburger.classList.contains('open') ? 'true' : 'false');
     });
-
 
     navMenu.querySelectorAll('a:not(.has-dropdown > a)').forEach(link => {
       link.addEventListener('click', () => {
@@ -116,13 +125,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
   const dropdownParents = document.querySelectorAll('.nav-menu li.has-dropdown');
 
   dropdownParents.forEach(parent => {
     const trigger = parent.querySelector(':scope > a');
-
-
 
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
@@ -133,24 +139,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.has-dropdown')) {
       dropdownParents.forEach(p => p.classList.remove('open'));
     }
   });
 
-
-
-
-
   const landingPhotos = Array.isArray(window.RIVER_PHOTOS) ? window.RIVER_PHOTOS : [];
   const sliderEl       = document.querySelector('.slider');
   const dotsWrap       = document.querySelector('.slider-dots');
-  const arrowPrev      = document.querySelector('.slider-arrow.prev');
 
   if (sliderEl && landingPhotos.length > 0) {
-
     sliderEl.querySelectorAll('.slide').forEach(el => el.remove());
 
     landingPhotos.forEach((photo, i) => {
@@ -174,9 +173,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       visual.appendChild(img);
       slide.appendChild(visual);
-      sliderEl.insertBefore(slide, arrowPrev);
+      sliderEl.insertBefore(slide, dotsWrap);
     });
-
 
     if (dotsWrap) {
       dotsWrap.innerHTML = '';
@@ -191,23 +189,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-
-  const slides    = document.querySelectorAll('.slide');
-  const dots      = document.querySelectorAll('.dot');
+  const slides    = sliderEl ? sliderEl.querySelectorAll('.slide') : [];
+  const dots      = dotsWrap ? dotsWrap.querySelectorAll('.dot') : [];
   const prevBtn   = document.querySelector('.slider-arrow.prev');
   const nextBtn   = document.querySelector('.slider-arrow.next');
 
   let current  = 0;
   let autoPlay = null;
 
-
-  const HERO_LINES = [
-    '— Quality and Good Service —',
-    '— Tools · Lubricants · Cleaning Products · Hardware —',
-    '— Trusted by homes, businesses & industries since 2020 —'
-  ];
-  const heroSub = document.querySelector('.hero-subtitle');
-  const heroViewport = document.querySelector('.slider');
+  const heroViewport = sliderEl;
 
   function loadSlideImage(index) {
     const image = slides[index] && slides[index].querySelector('img[data-src]');
@@ -217,29 +207,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function setHeroLine(i) {
-    if (!heroSub) return;
-    heroSub.classList.add('swap');
-    setTimeout(() => {
-      heroSub.textContent = HERO_LINES[i % HERO_LINES.length];
-      heroSub.classList.remove('swap');
-    }, 250);
-  }
-
   function goToSlide(n) {
     slides[current].classList.remove('active');
-    dots[current].classList.remove('active');
+    slides[current].setAttribute('aria-hidden', 'true');
+    if (dots[current]) dots[current].classList.remove('active');
+    if (dots[current]) dots[current].setAttribute('aria-selected', 'false');
     current = (n + slides.length) % slides.length;
     slides[current].classList.add('active');
-    dots[current].classList.add('active');
+    slides[current].setAttribute('aria-hidden', 'false');
+    if (dots[current]) dots[current].classList.add('active');
+    if (dots[current]) dots[current].setAttribute('aria-selected', 'true');
     loadSlideImage(current);
     loadSlideImage((current + 1) % slides.length);
-    setHeroLine(current);
   }
 
   function startAutoPlay() {
     if (!autoPlay && !motionPreference.matches && !document.hidden) {
-      autoPlay = setInterval(() => goToSlide(current + 1), 3000);
+      autoPlay = setInterval(() => goToSlide(current + 1), 5000);
     }
   }
 
@@ -275,74 +259,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
-
-
-
-  const stripTrack = document.querySelector('.strip-track');
-  let startStripMotion = null;
-  let stopStripMotion = null;
-
-  if (stripTrack && landingPhotos.length > 0) {
-    const CELL_W = 220;
-    const GAP    = 16;
-    const STEP   = CELL_W + GAP;
-
-    const buildCell = (photo) => {
-      const cell = document.createElement('div');
-      cell.className = 'strip-cell';
-      const img = document.createElement('img');
-      img.src = photo.src;
-      img.alt = '';
-      img.loading = 'lazy';
-      img.onerror = function () { this.style.display = 'none'; };
-      cell.appendChild(img);
-      return cell;
-    };
-
-    landingPhotos.forEach(p => stripTrack.appendChild(buildCell(p)));
-    landingPhotos.forEach(p => stripTrack.appendChild(buildCell(p)));
-
-    const SET_W = landingPhotos.length * STEP;
-    let stripOffset = 0;
-    let stripTimer  = null;
-
-    const advanceStrip = () => {
-      stripOffset += STEP;
-      if (stripOffset >= SET_W) stripOffset -= SET_W;
-      stripTrack.style.transform = 'translateX(' + (-stripOffset) + 'px)';
-    };
-
-    const startStrip = () => {
-      if (!stripTimer && !motionPreference.matches && !document.hidden) {
-        stripTimer = setInterval(advanceStrip, 3000);
-      }
-    };
-    const stopStrip  = () => { clearInterval(stripTimer); stripTimer = null; };
-    startStripMotion = startStrip;
-    stopStripMotion = stopStrip;
-
-    startStrip();
-
-
-    const stripViewport = stripTrack.closest('.strip-viewport') || stripTrack;
-    stripViewport.addEventListener('mouseenter', stopStrip);
-    stripViewport.addEventListener('mouseleave', startStrip);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stopStrip(); else startStrip();
-    });
-  }
-
   motionPreference.addEventListener('change', event => {
     if (event.matches) {
       stopAutoPlay();
-      if (stopStripMotion) stopStripMotion();
     } else {
       startAutoPlay();
-      if (startStripMotion) startStripMotion();
     }
   });
-
 
   const counters = document.querySelectorAll('.num[data-target]');
 
@@ -375,7 +298,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!motionPreference.matches) counters.forEach(c => countObserver.observe(c));
 
-
   const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
 
   const revealObserver = new IntersectionObserver((entries) => {
@@ -392,8 +314,6 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     reveals.forEach(el => revealObserver.observe(el));
   }
-
-
 
   setTimeout(() => {
     reveals.forEach(el => {

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,7 +28,7 @@
     .subcat-nav a{display:inline-block;padding:16px 22px;font-family:'Barlow',sans-serif;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#666;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .25s ease;text-decoration:none;}
     .subcat-nav a:hover{color:#173F8A;border-bottom-color:#F5E900;}
     .subcat-nav a.active{color:#D71920;border-bottom-color:#D71920;}
-    .products-section{padding:72px 40px 80px;max-width:1180px;margin:0 auto;}
+    .products-section{padding:48px 40px 24px;max-width:1240px;margin:0 auto;}
     .section-intro{margin-bottom:48px;}
     .section-intro .story-label{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
     .section-intro .story-label-line{display:block;height:2px;width:28px;background:#D71920;flex-shrink:0;}
@@ -36,20 +36,22 @@
     .section-intro h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;color:#111;margin-bottom:14px;line-height:1.2;}
     .section-intro h2 em{font-style:italic;color:#D71920;}
     .section-intro p{color:#555;font-size:0.97rem;line-height:1.8;max-width:680px;}
-    .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;}
-    .prod-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);border:1px solid #f0f0f0;display:flex;flex-direction:column;cursor:pointer;transition:all .3s ease;}
+    .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+    .prod-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid #f0f0f0;border-radius:10px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.07);transition:transform .32s ease,box-shadow .32s ease;}
     .prod-card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(0,0,0,.13);}
-    .prod-img{height:170px;overflow:hidden;position:relative;background:#f9fafb;display:flex;align-items:center;justify-content:center;}
-    .prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+    .prod-img{height:170px;display:flex;align-items:center;justify-content:center;background:#f9fafb;color:#7b8580;font-size:.88rem;position:relative;overflow:hidden;}
+    .prod-img img{display:none;width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+    .prod-img.has-image img{display:block;}
+    .prod-img.has-image span{display:none;}
     .prod-card:hover .prod-img img{transform:scale(1.06);}
-    .prod-img-ph{font-size:3rem;color:#ccc;}
-    .prod-body{padding:14px 16px 18px;flex:1;display:flex;flex-direction:column;}
-    .prod-name{font-family:'Barlow',sans-serif;font-size:0.97rem;font-weight:800;color:#111;margin-bottom:4px;}
-    .prod-size{font-size:0.78rem;color:#888;margin-bottom:12px;}
-    .prod-meta{font-size:.82rem;color:#737b76;line-height:1.5;margin:6px 0 0;}
-    .prod-footer{margin-top:auto;}
-    .btn-view{display:inline-block;padding:8px 18px;background:#D71920;color:#fff;border:none;border-radius:5px;font-family:'Barlow',sans-serif;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:all .25s ease;}
-    .btn-view:hover{background:#a00000;}
+    .prod-body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column;}
+    .prod-name{font-family:'Barlow',sans-serif;font-size:1.02rem;font-weight:900;line-height:1.35;color:#111;min-height:2.7em;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .prod-spec-preview{color:#555;font-size:.9rem;line-height:1.5;margin:0;}
+    .prod-spec-icon{color:#173F8A;margin-right:4px;}
+    .prod-meta{font-size:.82rem;color:#737b76;line-height:normal;margin:6px 0 0;}
+    .prod-footer{display:flex;justify-content:flex-end;margin-top:auto;padding-top:16px;}
+    .btn-view{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border:0;border-radius:7px;background:#173F8A;color:#fff;font:700 .8rem 'Barlow',sans-serif;text-transform:uppercase;cursor:pointer;transition:background .25s ease;}
+    .btn-view:hover{background:#D71920;}
     .modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s ease;}
     .modal-overlay.open{opacity:1;pointer-events:all;}
     .modal{background:#fff;border-radius:12px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;position:relative;transform:translateY(20px) scale(.97);transition:transform .3s ease;box-shadow:0 24px 60px rgba(0,0,0,.3);}
@@ -86,7 +88,7 @@
     .modal-details dd{color:#444;font-size:.92rem;line-height:1.65;overflow-wrap:anywhere;margin:0;}
     .modal-details [hidden]{display:none;}
     @media(max-width:768px){.products-section,.page-hero{padding-left:20px;padding-right:20px;}.subcat-nav{padding:0 16px;}.modal-body{padding:20px;}}
-    @media(max-width:768px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.modal-hero{height:155px;}.modal-hero-content{padding:20px 60px 18px 20px;}.modal-hero .modal-name{font-size:1.55rem;}.product-gallery{padding:12px 14px 0;}.gallery-stage{height:210px;}}
+    @media(max-width:768px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}.prod-body{padding:14px;}.modal-hero{height:155px;}.modal-hero-content{padding:20px 60px 18px 20px;}.modal-hero .modal-name{font-size:1.55rem;}.product-gallery{padding:12px 14px 0;}.gallery-stage{height:210px;}}
     @media(max-width:560px){.product-grid{grid-template-columns:1fr;}}
 
     .pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:36px;flex-wrap:wrap;}
@@ -104,7 +106,7 @@
 
 <div class="contact-bar" role="region" aria-label="Contact information and business hours"><div class="contact-bar-inner"><a href="tel:0788386303"><span aria-hidden="true">&#9742;</span><span>0788386303</span></a><span class="contact-bar-branch">Branch: Kigali, Rwanda</span><span class="contact-bar-hours">Mon&#8211;Sat &#183; 08:00&#8211;18:00 EAT</span></div></div>
   <nav id="navbar" role="navigation" aria-label="Main navigation">
-  <a href="../index.html" class="nav-logo"><img src="../images/logo-icon.png" alt="River Trading Ltd logo" onerror="this.style.display='none'" /><div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Rwanda Ltd</span></div></a>
+  <a href="../index.html" class="nav-logo"><img src="../images/logo-icon.png" alt="River Trading Ltd logo" onerror="this.style.display='none'" /><div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Ltd</span></div></a>
   <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-menu" role="menubar">
     <li><a href="../index.html">Home</a></li>
@@ -124,7 +126,7 @@
 
 
           </ul></li>
-    <li class="has-dropdown"><a href="brands.html">Brands <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="brand-river.html">River</a></li><li><a href="brand-mirah.html">Mirah</a></li><li><a href="brand-diamondmix.html">Diamond Mix</a></li><li><a href="brand-magpow.html">MAGPOW</a></li></ul></li>
+    <li class="has-dropdown"><a href="brands.html">Brands <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="brand-river.html">RIVER&#174;</a></li><li><a href="brand-mirah.html">Mirah</a></li><li><a href="brands.html#meakida">Meakida</a></li><li><a href="brands.html#diamond-mix">Diamond Mix</a></li><li><a href="brands.html#magpow">MAGPOW</a></li></ul></li>
     <li><a href="events.html">Events</a></li>
     <li class="has-dropdown"><a href="branches.html">Branches <span class="drop-arrow">&#9660;</span></a><ul class="dropdown"><li><a href="branches.html#nyarugenge">Nyarugenge Branch</a></li><li><a href="branches.html#muhima">Muhima Branch</a></li></ul></li>
       <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
@@ -162,7 +164,7 @@
     <div class="footer-brand">
       <div class="nav-logo">
         <img src="../images/logo-icon.png" alt="River Trading Ltd" onerror="this.style.display='none'" />
-        <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Rwanda Ltd</span></div>
+        <div class="nav-logo-text"><span class="river">River Trading</span><span class="trading">Ltd</span></div>
       </div>
       <p>Reliable industrial and general trading partner across Rwanda and East Africa.</p>
       <div class="social-links">
@@ -197,7 +199,7 @@
   </div>
 </footer>
 <button id="scrollTop" aria-label="Scroll to top">&#8679;</button>
-<script src="../js/main.js?v=6"></script>
+<script src="../js/main.js?v=9"></script>
 <script src="../js/product-search.js?v=4"></script>
 <script src="../js/safety-products-data.js?v=1"></script>
 <script src="../js/handtools-products-data.js?v=1"></script>

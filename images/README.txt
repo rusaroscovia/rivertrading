@@ -1,37 +1,34 @@
-RIVER TRADING LTD - Images Folder
+RIVER TRADING LTD — Images Guide
 ===================================
 
-Place the following images in this folder:
+PRODUCT IMAGES — WHERE TO PUT THEM
+------------------------------------
+All product photos go in the PRODUCTS subfolder:
 
-REQUIRED:
----------
-logo-icon.png           → The circular River Trading Ltd logo (the house/RT icon)
-                          Save the round logo you shared as this file (PNG preferred).
+  images/products/
 
-HERO SLIDER IMAGES:
---------------------
-slide-1.jpg             → Slider image 1 (e.g. products display, shop/warehouse photo)
-slide-2.jpg             → Slider image 2 (e.g. lubricants, tools in use)
-slide-3.jpg             → Slider image 3 (e.g. team, building, or Kigali city)
-                          Best size: 1920x1080px (landscape). JPG or PNG both work.
+CABLE TIE — save the 5 images you have as:
+  images/products/cable-tie-1.jpg   ← MAIN cover photo (shows on the card)
+  images/products/cable-tie-2.jpg   ← Gallery photo (shows in View More popup)
+  images/products/cable-tie-3.jpg   ← Gallery photo
+  images/products/cable-tie-4.jpg   ← Gallery photo
+  images/products/cable-tie-5.jpg   ← Gallery photo
 
-TEAM PHOTOS (About Us page):
-------------------------------
-These should be professional portrait photos (headshots or half-body).
-Best size: 600x700px or similar portrait ratio.
+HOW TO ADD IMAGES FOR ANY OTHER PRODUCT:
+  1. Save photos to:  images/products/
+  2. Name them clearly, e.g. electric-drill-1.jpg, electric-drill-2.jpg
+  3. Open: js/item-list-media.js
+  4. Find the product sn in: js/item-list-data.js
+  5. Add an entry in item-list-media.js (template is shown at top of that file)
+  6. First image = cover on card. All images = gallery in popup.
 
-  team-ceo.jpg          → General Manager
-  team-sales.jpg        → Sales & Marketing Manager
-  team-procurement.jpg  → Procurement Manager
-  team-finance.jpg      → Finance Manager
-  team-logistics.jpg    → Logistics Manager
-  team-cs.jpg           → Customer Service Manager
-
-NOTE: If a photo is missing, a silhouette placeholder will show automatically.
-      You can add photos one by one as they become available.
-
-TIPS:
------
-- Logo: PNG with transparent background works best
-- Team photos: face should be clearly visible, professional attire preferred
-- Slider images: wide/landscape format, avoid text-heavy images
+OTHER SITE IMAGES
+------------------
+logo-icon.png           - Company logo (circular RT icon)
+slide-1.jpg to 4.jpg    - Homepage hero rotating images
+team-ceo.jpg etc        - Team member photos (About Us page)
+blog-shop1.jpg etc      - Client story shop photos (Blog page)
+client-1.jpg etc        - Client portrait photos (Blog page)
+about-hero.jpg          - About page hero image
+who-we-are.jpg          - About page Who We Are section
+services-intro.jpg      - Services page intro image

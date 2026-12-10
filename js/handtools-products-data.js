@@ -64,6 +64,7 @@
     categoryLabel: 'Hand Tools',
     heading: 'Hand Tools',
     detailsLabel: 'Hand Tools',
+    agricultureCardFormat: true,
     introText: 'Browse the supplied Safety & Protection product list alongside the existing Hand Tools catalogue.'
   };
 })();
