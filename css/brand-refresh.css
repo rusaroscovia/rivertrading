@@ -45,9 +45,9 @@ body {
 
 #navbar,
 #navbar.scrolled {
-  background: var(--brand-yellow);
+  background: #ffffff;
   border-bottom: 2px solid rgba(0,0,0,.08);
-  box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }

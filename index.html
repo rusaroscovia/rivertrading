@@ -152,31 +152,32 @@
       letter-spacing: 1px;
     }
 
-    /* RIGHT column — rotating images */
-    .hero-right {
+    /* ═══════════════════════════════════════════
+       SAFELINE-STYLE FULL-WIDTH HERO
+       Image fills 100% width, text overlaid left
+       ═══════════════════════════════════════════ */
+    #hero {
       position: relative;
+      width: 100%;
+      height: 92vh;
+      min-height: 560px;
+      max-height: 820px;
       overflow: hidden;
     }
 
-    .hero-img-track {
+    /* Slideshow fills entire hero */
+    .hero-slides {
       position: absolute;
       inset: 0;
+      z-index: 0;
     }
 
-    /* Fallback backgrounds shown when no photo is uploaded yet */
     .hero-img-slide {
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 0.9s ease-in-out;
-      /* Bright, clean fallback — replace with real photo */
-      background: linear-gradient(145deg, #004e3b 0%, #008138 50%, #FFD700 100%);
+      transition: opacity 1s ease-in-out;
     }
-
-    .hero-img-slide:nth-child(1) { background: linear-gradient(145deg, #004e3b 0%, #016630 50%, #CC0000 100%); }
-    .hero-img-slide:nth-child(2) { background: linear-gradient(145deg, #CC0000 0%, #a00000 50%, #FFD700 100%); }
-    .hero-img-slide:nth-child(3) { background: linear-gradient(145deg, #004e3b 0%, #0077B6 50%, #004e3b 100%); }
-    .hero-img-slide:nth-child(4) { background: linear-gradient(145deg, #111 0%, #004e3b 40%, #CC0000 100%); }
 
     .hero-img-slide.active { opacity: 1; }
 
@@ -188,62 +189,176 @@
       display: block;
     }
 
-    /* Overlay gradient on image side — subtle left edge blend only */
-    .hero-right::before {
-      content: '';
+    /* Dark overlay so text is readable */
+    .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to right, #071203 0%, rgba(7,18,3,0.3) 12%, transparent 25%);
-      z-index: 2;
-      pointer-events: none;
+      z-index: 1;
+      background: linear-gradient(
+        to right,
+        rgba(0,0,0,0.72) 0%,
+        rgba(0,0,0,0.55) 40%,
+        rgba(0,0,0,0.15) 70%,
+        rgba(0,0,0,0.0)  100%
+      );
     }
 
-    /* Dot indicators */
+    /* Text — left-aligned, same as Safeline */
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 60px 80px;
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #F5E200;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: 'Barlow', sans-serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.06;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .hero-title-accent {
+      color: #F5E200;
+      font-style: italic;
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 36px;
+    }
+
+    /* CTA buttons */
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn-primary {
+      display: inline-block;
+      padding: 14px 32px;
+      background: #D71920;
+      color: #fff;
+      border-radius: 6px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .hero-btn-primary:hover { background: #b51219; transform: translateY(-2px); }
+
+    .hero-btn-secondary {
+      display: inline-block;
+      padding: 14px 32px;
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 6px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+    .hero-btn-secondary:hover { border-color: #F5E200; color: #F5E200; }
+
+    /* Dot indicators — bottom left */
     .hero-img-dots {
       position: absolute;
       bottom: 28px;
-      right: 28px;
+      left: 60px;
+      z-index: 10;
       display: flex;
       gap: 8px;
-      z-index: 10;
     }
 
     .hero-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      width: 28px;
+      height: 4px;
+      border-radius: 2px;
       background: rgba(255,255,255,0.3);
       border: none;
       cursor: pointer;
       padding: 0;
-      transition: background 0.3s ease, transform 0.3s ease;
+      transition: background 0.3s ease, width 0.3s ease;
     }
 
     .hero-dot.active {
-      background: #FFD700;
-      transform: scale(1.3);
+      background: #F5E200;
+      width: 48px;
+    }
+
+    /* Stats strip — below the hero */
+    .hero-stats-bar {
+      background: #111;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 22px 40px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      flex: 1;
+      max-width: 220px;
+    }
+
+    .hero-stat:last-child { border-right: none; }
+
+    .hero-stat-num {
+      font-family: 'Barlow', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #F5E200;
+      line-height: 1;
+    }
+
+    .hero-stat-lbl {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 5px;
     }
 
     /* Mobile */
-    @media (max-width: 900px) {
-      .hero-split {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 50vw;
-      }
-      .hero-left {
-        padding: 110px 24px 48px;
-        order: 1;
-      }
-      .hero-right {
-        order: 2;
-        min-height: 50vw;
-        position: relative;
-      }
-      .hero-right::before {
-        background: linear-gradient(to bottom, #071203 0%, transparent 30%);
-      }
-      .hero-desc { max-width: 100%; }
-      .hero-stats { gap: 20px; }
+    @media (max-width: 768px) {
+      #hero { height: 80vh; min-height: 480px; }
+      .hero-content { padding: 100px 24px 60px; }
+      .hero-img-dots { left: 24px; }
+      .hero-stats-bar { flex-wrap: wrap; }
+      .hero-stat { max-width: 50%; border-bottom: 1px solid rgba(255,255,255,0.08); }
     }
 
     .reveal {
@@ -447,127 +562,89 @@
 
   <section id="hero" aria-label="Hero banner">
 
-    <!-- ── Safeline-style: text left, rotating images right ── -->
-    <div class="hero-split">
+    <!-- Full-width background slideshow -->
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-img-slide active"><img src="images/landing-slides/slide-1.jpg"  alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-2.jpg"  alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-3.jpg"  alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-4.jpg"  alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-5.jpg"  alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-6.jpg"  alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-7.jpg"  alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-8.jpg"  alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-9.jpg"  alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-10.jpg" alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-11.jpg" alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-12.jpg" alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-13.jpg" alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-14.jpg" alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-15.jpg" alt="" /></div>
+      <div class="hero-img-slide"><img src="images/landing-slides/slide-16.jpg" alt="" /></div>
+    </div>
 
-      <!-- LEFT: Text content -->
-      <div class="hero-left">
-        <p class="hero-eyebrow">Welcome to River Trading Ltd</p>
-        <h1 id="main-content" class="hero-title" tabindex="-1">
-          From Rwanda.<br />
-          <span class="hero-title-accent">Built to Last.</span><br />
-          Delivered to You.
-        </h1>
-        <p class="hero-desc">
-          We supply construction materials, electrical components, industrial tools, lubricants,
-          hygiene products, and more — imported from across the world and distributed throughout Rwanda.
-          Our RIVER® brand is manufactured to our own standard so every product you pick up does exactly what it promises.
-        </p>
-        <div class="hero-actions">
-          <a href="pages/products.html" class="hero-btn-primary">Browse Products</a>
-          <a href="pages/contact.html" class="hero-btn-secondary">Contact Us</a>
-        </div>
+    <!-- Dark overlay -->
+    <div class="hero-overlay"></div>
 
-        <!-- Stat row (like Safeline's counters) -->
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <span class="hero-stat-num" data-target="10" data-suffix="+">0+</span>
-            <span class="hero-stat-lbl">Years Experience</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-num" data-target="20" data-suffix="+">0+</span>
-            <span class="hero-stat-lbl">Product Lines</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-num" data-target="500" data-suffix="+">0+</span>
-            <span class="hero-stat-lbl">Happy Clients</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-num" data-target="5" data-suffix="">0</span>
-            <span class="hero-stat-lbl">Own Brands</span>
-          </div>
-        </div>
+    <!-- Text — left side, over the image -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">Welcome to River Trading Ltd</p>
+      <h1 id="main-content" class="hero-title" tabindex="-1">
+        From Rwanda.<br />
+        <span class="hero-title-accent">Built to Last.</span>
+        Delivered to You.
+      </h1>
+      <p class="hero-desc">
+        Construction materials, electrical components, industrial tools, lubricants,
+        hygiene products and more — imported and distributed across Rwanda.
+        Every product backed by our own RIVER® quality standard.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/products.html" class="hero-btn-primary">Browse Products</a>
+        <a href="pages/contact.html"  class="hero-btn-secondary">Contact Us &rarr;</a>
       </div>
+    </div>
 
-      <!-- RIGHT: Auto-rotating images -->
-      <div class="hero-right" aria-hidden="true">
-        <div class="hero-img-track" id="heroImgTrack">
-
-          <div class="hero-img-slide active">
-            <img src="images/landing-slides/slide-1.jpg" alt="River Trading Ltd products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-2.jpg" alt="River Trading Ltd products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-3.jpg" alt="River Trading Ltd products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-4.jpg" alt="Hand tools" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-5.jpg" alt="Hand tools" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-6.jpg" alt="Lighting products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-7.jpg" alt="Lighting products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-8.jpg" alt="Sanitary products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-9.jpg" alt="Sanitary products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-10.jpg" alt="Construction products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-11.jpg" alt="Construction products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-12.jpg" alt="Chemical products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-13.jpg" alt="Chemical products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-14.jpg" alt="Chemical products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-15.jpg" alt="Agriculture products" />
-          </div>
-          <div class="hero-img-slide">
-            <img src="images/landing-slides/slide-16.jpg" alt="Agriculture products" />
-          </div>
-
-        </div>
-
-        <!-- Dot indicators -->
-        <div class="hero-img-dots" role="tablist" aria-label="Image navigation">
-          <button class="hero-dot active" data-idx="0"  aria-label="Image 1"  aria-selected="true"></button>
-          <button class="hero-dot"        data-idx="1"  aria-label="Image 2"  aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="2"  aria-label="Image 3"  aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="3"  aria-label="Image 4"  aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="4"  aria-label="Image 5"  aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="5"  aria-label="Image 6"  aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="6"  aria-label="Image 7"  aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="7"  aria-label="Image 8"  aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="8"  aria-label="Image 9"  aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="9"  aria-label="Image 10" aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="10" aria-label="Image 11" aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="11" aria-label="Image 12" aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="12" aria-label="Image 13" aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="13" aria-label="Image 14" aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="14" aria-label="Image 15" aria-selected="false"></button>
-          <button class="hero-dot"        data-idx="15" aria-label="Image 16" aria-selected="false"></button>
-        </div>
-      </div>
-
-    </div><!-- /hero-split -->
+    <!-- Dot indicators — bottom left -->
+    <div class="hero-img-dots" role="tablist" aria-label="Slide navigation">
+      <button class="hero-dot active" data-idx="0"  aria-selected="true"></button>
+      <button class="hero-dot" data-idx="1"  aria-selected="false"></button>
+      <button class="hero-dot" data-idx="2"  aria-selected="false"></button>
+      <button class="hero-dot" data-idx="3"  aria-selected="false"></button>
+      <button class="hero-dot" data-idx="4"  aria-selected="false"></button>
+      <button class="hero-dot" data-idx="5"  aria-selected="false"></button>
+      <button class="hero-dot" data-idx="6"  aria-selected="false"></button>
+      <button class="hero-dot" data-idx="7"  aria-selected="false"></button>
+      <button class="hero-dot" data-idx="8"  aria-selected="false"></button>
+      <button class="hero-dot" data-idx="9"  aria-selected="false"></button>
+      <button class="hero-dot" data-idx="10" aria-selected="false"></button>
+      <button class="hero-dot" data-idx="11" aria-selected="false"></button>
+      <button class="hero-dot" data-idx="12" aria-selected="false"></button>
+      <button class="hero-dot" data-idx="13" aria-selected="false"></button>
+      <button class="hero-dot" data-idx="14" aria-selected="false"></button>
+      <button class="hero-dot" data-idx="15" aria-selected="false"></button>
+    </div>
 
   </section>
+
+  <!-- Stats strip below hero -->
+  <div class="hero-stats-bar">
+    <div class="hero-stat">
+      <span class="hero-stat-num" data-target="10" data-suffix="+">0+</span>
+      <span class="hero-stat-lbl">Years Experience</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num" data-target="791" data-suffix="+">0+</span>
+      <span class="hero-stat-lbl">Products</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num" data-target="500" data-suffix="+">0+</span>
+      <span class="hero-stat-lbl">Happy Clients</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num" data-target="5" data-suffix="">0</span>
+      <span class="hero-stat-lbl">Own Brands</span>
+    </div>
+  </div>
 
 
 
