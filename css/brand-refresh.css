@@ -94,8 +94,9 @@ body {
 }
 
 #hero {
-  min-height: 620px;
-  background: var(--brand-blue-deep);
+  min-height: 90vh;
+  background: transparent;
+}
 }
 
 .hero-tagline   { color: var(--brand-yellow); letter-spacing: .22em; }
