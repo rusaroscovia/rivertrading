@@ -1,4 +1,4 @@
-
+﻿
 
 
 (function () {
@@ -10,7 +10,7 @@
   function svgURI(name, kind) {
     var s = '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="320">' +
       '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#173F8A"/><stop offset="1" stop-color="#D71920"/>' +
+      '<stop offset="0" stop-color="#2B5BA8"/><stop offset="1" stop-color="#D71920"/>' +
       '</linearGradient></defs><rect width="420" height="320" fill="url(#g)"/>' +
       '<text x="210" y="150" font-size="92" text-anchor="middle">&#128230;</text>' +
       '<rect x="0" y="250" width="420" height="70" fill="rgba(0,0,0,0.35)"/>' +

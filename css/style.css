@@ -5,16 +5,18 @@
 }
 
 :root {
-  --yellow:     #F5E900;
+  --yellow:     #F5E200;
   --red:        #D71920;
-  --dark-green: #173F8A;
-  --mid-green:  #2954A0;
+  --blue:       #2B5BA8;
   --black:      #111111;
   --white:      #FFFFFF;
   --gray-light: #F5F5F5;
   --gray:       #666666;
   --shadow:     0 4px 20px rgba(0,0,0,0.15);
   --transition: all 0.3s ease;
+
+  --dark-green: #2B5BA8;
+  --mid-green:  #3a6ec4;
 }
 
 html { scroll-behavior: smooth; }
@@ -85,7 +87,7 @@ html:not(.js) .reveal-right {
   top: 0; left: 0; right: 0;
   z-index: 1001;
   height: 40px;
-  background: #10285D;
+  background: #1e4080;
   color: rgba(255,255,255,.86);
   display: block;
   font-family: 'Barlow', 'Segoe UI', sans-serif;
@@ -231,7 +233,7 @@ html:not(.js) .reveal-right {
 .nav-logo-text .trading {
   font-size: 1.1rem;
   font-weight: 900;
-  color: #173F8A;
+  color: #2B5BA8;
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
@@ -453,13 +455,13 @@ html:not(.js) .reveal-right {
 .slide.active { opacity: 1; }
 
 .slide-1 {
-  background: linear-gradient(135deg, #173F8A 0%, #2954A0 40%, #F5E900 100%);
+  background: linear-gradient(135deg, #2B5BA8 0%, #3a6ec4 40%, #F5E200 100%);
 }
 .slide-2 {
-  background: linear-gradient(135deg, #A91119 0%, #D71920 40%, #F5E900 100%);
+  background: linear-gradient(135deg, #A91119 0%, #D71920 40%, #F5E200 100%);
 }
 .slide-3 {
-  background: linear-gradient(135deg, #173F8A 0%, #A91119 60%, #F5E900 100%);
+  background: linear-gradient(135deg, #2B5BA8 0%, #A91119 60%, #F5E200 100%);
 }
 
 .slide::after {

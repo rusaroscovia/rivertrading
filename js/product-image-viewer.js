@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const modal = document.getElementById('productModal');
   if (!modal) return;
 
@@ -51,7 +51,7 @@
       border: 0;
       border-radius: 50%;
       background: rgba(255, 255, 255, .94);
-      color: #173f8a;
+      color: #2B5BA8;
       box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
       font-size: 1.5rem;
       cursor: zoom-in;
@@ -116,7 +116,7 @@
       border: 0;
       border-radius: 50%;
       background: rgba(255, 255, 255, .94);
-      color: #173f8a;
+      color: #2B5BA8;
       font-size: 1.7rem;
       cursor: pointer;
     }

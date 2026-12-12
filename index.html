@@ -295,7 +295,7 @@
       width: 100%;
       height: 400px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #173F8A 0%, #D71920 60%, #F5E900 100%);
+      background: linear-gradient(135deg, #2B5BA8 0%, #D71920 60%, #F5E200 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -348,7 +348,7 @@
     .product-card-img.product-photo-pending { background:#fff; }
     #branches-preview .products-grid { gap:44px; max-width:1100px; }
     .branch-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; height:100%; padding:12px; }
-    .branch-gallery-slot { display:flex; align-items:center; justify-content:center; padding:6px; border:2px dashed #cbd5e1; border-radius:8px; background:rgba(255,255,255,.72); color:#173F8A; font-family:'Barlow',sans-serif; font-size:.62rem; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:.4px; }
+    .branch-gallery-slot { display:flex; align-items:center; justify-content:center; padding:6px; border:2px dashed #cbd5e1; border-radius:8px; background:rgba(255,255,255,.72); color:#2B5BA8; font-family:'Barlow',sans-serif; font-size:.62rem; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:.4px; }
   </style>
   <script type="application/ld+json">
     {
@@ -493,37 +493,75 @@
       <div class="hero-right" aria-hidden="true">
         <div class="hero-img-track" id="heroImgTrack">
 
-          <!-- Each slide is a full-panel image. Add your real photos below. -->
-          <!-- The JS rotates through them automatically every 4 seconds.    -->
-
           <div class="hero-img-slide active">
-            <img src="images/slide-1.jpg" alt="River Trading Ltd — quality products"
-                 onerror="this.parentNode.style.background='linear-gradient(160deg,#004e3b,#CC0000)'" />
+            <img src="images/landing-slides/slide-1.jpg" alt="River Trading Ltd products" />
           </div>
-
           <div class="hero-img-slide">
-            <img src="images/slide-2.jpg" alt="River Trading Ltd — lubricants and tools"
-                 onerror="this.parentNode.style.background='linear-gradient(160deg,#CC0000,#FFD700)'" />
+            <img src="images/landing-slides/slide-2.jpg" alt="River Trading Ltd products" />
           </div>
-
           <div class="hero-img-slide">
-            <img src="images/slide-3.jpg" alt="River Trading Ltd — serving Rwanda"
-                 onerror="this.parentNode.style.background='linear-gradient(160deg,#071703,#004e3b)'" />
+            <img src="images/landing-slides/slide-3.jpg" alt="River Trading Ltd products" />
           </div>
-
           <div class="hero-img-slide">
-            <img src="images/slide-4.jpg" alt="River Trading Ltd — RIVER® brand products"
-                 onerror="this.parentNode.style.background='linear-gradient(160deg,#004e3b,#0077B6)'" />
+            <img src="images/landing-slides/slide-4.jpg" alt="Hand tools" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-5.jpg" alt="Hand tools" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-6.jpg" alt="Lighting products" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-7.jpg" alt="Lighting products" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-8.jpg" alt="Sanitary products" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-9.jpg" alt="Sanitary products" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-10.jpg" alt="Construction products" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-11.jpg" alt="Construction products" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-12.jpg" alt="Chemical products" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-13.jpg" alt="Chemical products" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-14.jpg" alt="Chemical products" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-15.jpg" alt="Agriculture products" />
+          </div>
+          <div class="hero-img-slide">
+            <img src="images/landing-slides/slide-16.jpg" alt="Agriculture products" />
           </div>
 
         </div>
 
         <!-- Dot indicators -->
         <div class="hero-img-dots" role="tablist" aria-label="Image navigation">
-          <button class="hero-dot active" data-idx="0" aria-label="Image 1" aria-selected="true"></button>
-          <button class="hero-dot" data-idx="1" aria-label="Image 2" aria-selected="false"></button>
-          <button class="hero-dot" data-idx="2" aria-label="Image 3" aria-selected="false"></button>
-          <button class="hero-dot" data-idx="3" aria-label="Image 4" aria-selected="false"></button>
+          <button class="hero-dot active" data-idx="0"  aria-label="Image 1"  aria-selected="true"></button>
+          <button class="hero-dot"        data-idx="1"  aria-label="Image 2"  aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="2"  aria-label="Image 3"  aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="3"  aria-label="Image 4"  aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="4"  aria-label="Image 5"  aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="5"  aria-label="Image 6"  aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="6"  aria-label="Image 7"  aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="7"  aria-label="Image 8"  aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="8"  aria-label="Image 9"  aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="9"  aria-label="Image 10" aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="10" aria-label="Image 11" aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="11" aria-label="Image 12" aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="12" aria-label="Image 13" aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="13" aria-label="Image 14" aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="14" aria-label="Image 15" aria-selected="false"></button>
+          <button class="hero-dot"        data-idx="15" aria-label="Image 16" aria-selected="false"></button>
         </div>
       </div>
 
@@ -678,7 +716,7 @@
     </div>
 
     <div class="products-preview-footer reveal">
-      <a href="pages/products.html" class="btn btn-primary" style="background:#173F8A; border-color:#173F8A;">
+      <a href="pages/products.html" class="btn btn-primary" style="background:#2B5BA8; border-color:#2B5BA8;">
         View All Products &rarr;
       </a>
     </div>
@@ -733,7 +771,7 @@
     </div>
 
     <div class="products-preview-footer reveal">
-      <a href="pages/branches.html" class="btn btn-primary" style="background:#173F8A; border-color:#173F8A;">
+      <a href="pages/branches.html" class="btn btn-primary" style="background:#2B5BA8; border-color:#2B5BA8;">
         View All Branches &rarr;
       </a>
     </div>
